@@ -47,7 +47,7 @@
             @foreach($directions as $direction)
                 <div class="card">
                     <div class="icon-box">
-                        <img src="{{ asset('assets/images/icons/' . $direction->icon . '.svg') }}" alt="">
+                        <img src="{{ asset('assets/images/' . $direction->icon . '.svg') }}" alt="">
                     </div>
                     <h3>{{ $direction->title }}</h3>
                     <p>{{ $direction->description }}</p>
