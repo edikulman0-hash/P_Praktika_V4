@@ -49,7 +49,7 @@ class TeamInvitationController extends Controller
             abort(404, __('ecocity.messages.invite_invalid'));
         }
 
-        if ($request->guest()) {
+        if (! $request->user()) {
             $request->session()->put('url.intended', route('invites.show', ['token' => $token]));
         }
 
