@@ -61,6 +61,10 @@
                         $activeTeam = $currentUser->activeMembership?->team;
                     @endphp
 
+                    <a class="nav-link {{ request()->routeIs('teams.*') ? 'is-active' : '' }}"
+                       href="{{ route('teams.index') }}"
+                       @if(request()->routeIs('teams.*')) aria-current="page" @endif>Команды</a>
+
                     @if(method_exists($currentUser, 'isAdmin') && $currentUser->isAdmin())
                         @php
                             $pendingApplicationsCount = class_exists(\App\Models\VolunteerApplication::class)
@@ -71,9 +75,9 @@
                             Заявки волонтёров <span class="badge">{{ $pendingApplicationsCount }}</span>
                         </span>
                     @elseif($activeTeam)
-                        <span class="nav-link" title="Ваша команда">
+                        <a class="nav-link" href="{{ route('teams.show', $activeTeam) }}" title="Ваша команда">
                             Моя команда: {{ $activeTeam->name }}
-                        </span>
+                        </a>
                     @endif
 
                     <span class="nav-link" title="Непрочитанные уведомления">
