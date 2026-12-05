@@ -25,7 +25,8 @@
                         @if(method_exists($currentUser, 'isAdmin') && $currentUser->isAdmin())
                             <a class="btn btn-primary" href="{{ route('events.index') }}">Управление мероприятиями</a>
                         @elseif(! $activeTeam)
-                            <a class="btn btn-primary" href="{{ route('events.index') }}">Найти команду и мероприятия</a>
+                            <a class="btn btn-primary" href="{{ route('teams.index') }}">Найти команду</a>
+                            <a class="btn btn-outline" href="{{ route('events.index') }}">Смотреть мероприятия</a>
                         @elseif(!empty($nextTeamEvent))
                             <a class="btn btn-primary" href="{{ route('events.show', $nextTeamEvent) }}">
                                 Ближайшее мероприятие команды: {{ $nextTeamEvent->title }}

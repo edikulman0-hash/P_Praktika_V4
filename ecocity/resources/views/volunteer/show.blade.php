@@ -157,7 +157,7 @@
                 </div>
 
                 <div class="form-group">
-                    <label class="checkbox-label">
+                    <label class="checkbox-row">
                         <input
                             id="personal_data_agreed"
                             type="checkbox"
@@ -178,14 +178,13 @@
         </div>
     @else
         <div class="card">
-            <h2>Вы уже авторизованы в системе</h2>
+            <h2>Вы уже участник сообщества EcoCity</h2>
             <p class="text-muted">
-                Форма предварительной заявки предназначена для новых участников без учётной записи.
-                Вы можете сразу перейти к просмотру мероприятий или в свой профиль.
+                Вы уже авторизованы в системе. Вы можете выбрать подходящую команду, создать свою или записаться на ближайшие акции.
             </p>
-            <div class="section-header mb-0">
-                <a class="btn btn-primary" href="{{ route('events.index') }}">Перейти к мероприятиям</a>
-                <a class="btn btn-outline" href="{{ route('profile.show') }}">Мой профиль</a>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="{{ route('teams.index') }}">Перейти к командам</a>
+                <a class="btn btn-outline" href="{{ route('events.index') }}">Смотреть мероприятия</a>
             </div>
         </div>
     @endguest
