@@ -1,0 +1,33 @@
+# Выгрузки и архивы
+repomix*
+*.zip
+*.rar
+
+# ОС и IDE
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Laravel (внутри каталога ecocity)
+/ecocity/vendor/
+/ecocity/node_modules/
+/ecocity/.env
+/ecocity/.env.backup
+/ecocity/.env.production
+/ecocity/.phpunit.result.cache
+/ecocity/public/build/
+/ecocity/public/hot
+/ecocity/public/storage
+/ecocity/storage/*.key
+/ecocity/storage/logs/*
+!/ecocity/storage/logs/.gitignore
+/ecocity/storage/framework/cache/data/*
+!/ecocity/storage/framework/cache/data/.gitignore
+/ecocity/storage/framework/sessions/*
+!/ecocity/storage/framework/sessions/.gitignore
+/ecocity/storage/framework/testing/*
+!/ecocity/storage/framework/testing/.gitignore
+/ecocity/storage/framework/views/*
+!/ecocity/storage/framework/views/.gitignore
+/ecocity/media/

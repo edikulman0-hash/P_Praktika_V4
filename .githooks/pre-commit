@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -e
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+[ -z "$STAGED_FILES" ] && exit 0
+
+PHP_TO_LINT=()
+
+for FILE in $STAGED_FILES; do
+    # Запрет .env и его копий
+    if [[ "$FILE" == *".env"* && "$FILE" != *".env.example" ]]; then
+        echo "ОШИБКА [pre-commit]: запрещено добавлять файл окружения '$FILE'."
+        exit 1
+    fi
+
+    # Запрет файлов крупнее 1 МБ (1048576 байт)
+    if [ -f "$FILE" ]; then
+        SIZE=$(wc -c < "$FILE" | tr -d ' ')
+        if [ "$SIZE" -gt 1048576 ]; then
+            echo "ОШИБКА [pre-commit]: файл '$FILE' превышает 1 МБ ($SIZE байт)."
+            exit 1
+        fi
+    fi
+
+    # Проверка PHP и Blade на отладочные вызовы
+    if [[ "$FILE" == *.php ]]; then
+        if grep -nE '\b(dd|dump|var_dump|ray)\s*\(' "$FILE" >/dev/null 2>&1; then
+            echo "ОШИБКА [pre-commit]: найден отладочный вызов в '$FILE':"
+            grep -nE '\b(dd|dump|var_dump|ray)\s*\(' "$FILE"
+            exit 1
+        fi
+
+        # Проверка синтаксиса PHP (кроме Blade-шаблонов)
+        if [[ "$FILE" != *.blade.php ]]; then
+            php -l "$FILE" >/dev/null
+            if [[ "$FILE" == ecocity/* ]]; then
+                PHP_TO_LINT+=("${FILE#ecocity/}")
+            fi
+        fi
+    fi
+done
+
+# Проверка стиля через Laravel Pint (если vendor/bin/pint установлен)
+if [ ${#PHP_TO_LINT[@]} -gt 0 ] && [ -f "ecocity/vendor/bin/pint" ]; then
+    (cd ecocity && php vendor/bin/pint --test "${PHP_TO_LINT[@]}")
+fi

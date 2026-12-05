@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -e
+
+while read LOCAL_REF LOCAL_SHA REMOTE_REF REMOTE_SHA; do
+    if [[ "$REMOTE_REF" == "refs/heads/develop" || "$REMOTE_REF" == "refs/heads/main" ]]; then
+        if [ -f "ecocity/artisan" ] && [ -d "ecocity/vendor" ]; then
+            echo "Запуск тестов перед отправкой в $REMOTE_REF..."
+            (cd ecocity && php artisan test)
+        fi
+    fi
+done

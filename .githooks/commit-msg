@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -e
+
+MSG_FILE="$1"
+FIRST_LINE=$(head -n 1 "$MSG_FILE" | tr -d '\r')
+
+# Пропускаем merge-коммиты и Revert
+if [[ "$FIRST_LINE" =~ ^Merge\  ]] || [[ "$FIRST_LINE" =~ ^Revert\  ]]; then
+    exit 0
+fi
+
+# Проверка длины первой строки (<= 72 символов)
+LEN=${#FIRST_LINE}
+if [ "$LEN" -gt 72 ]; then
+    echo "ОШИБКА [commit-msg]: первая строка длиннее 72 символов ($LEN): '$FIRST_LINE'"
+    exit 1
+fi
+
+# Запрет точки в конце
+if [[ "$FIRST_LINE" == *"." ]]; then
+    echo "ОШИБКА [commit-msg]: первая строка не должна заканчиваться точкой."
+    exit 1
+fi
+
+# Проверка формата <тип>(<область>): <описание>
+PATTERN='^(feat|fix|test|refactor|docs|style|perf|chore|build)\((auth|teams|invites|events|registrations|waitlist|notifications|audit|reports|db|site)\)!?: [[:alnum:]А-Яа-яЁё].+'
+if ! [[ "$FIRST_LINE" =~ $PATTERN ]]; then
+    echo "ОШИБКА [commit-msg]: неверный формат сообщения: '$FIRST_LINE'"
+    echo "Ожидается: <тип>(<область>): <описание> (без точки в конце, <= 72 символов)"
+    exit 1
+fi
