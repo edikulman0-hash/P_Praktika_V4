@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EventManagementController;
 use App\Http\Controllers\EventPublicController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicSiteController;
@@ -10,33 +11,47 @@ use App\Http\Controllers\TeamJoinRequestController;
 use App\Http\Controllers\VolunteerController;
 use Illuminate\Support\Facades\Route;
 
+// Публичные страницы и SEO (Модуль A)
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/about', [PublicSiteController::class, 'about'])->name('about');
-Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
 Route::get('/events', [EventPublicController::class, 'index'])->name('events.index');
-Route::get('/events/{event}', [EventPublicController::class, 'show'])->name('events.show');
+
 Route::get('/volunteer', [VolunteerController::class, 'show'])->name('volunteer.show');
-Route::post('/volunteer', [VolunteerController::class, 'store'])
-    ->middleware('guest')
-    ->name('volunteer.store');
+Route::post('/volunteer', [VolunteerController::class, 'store'])->name('volunteer.store');
 
-Route::get('/invite/{token}', [TeamInvitationController::class, 'show'])->name('invites.show');
+Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
 
-Route::middleware('guest')->group(function () {
+// Аутентификация (Модуль B)
+Route::middleware('guest')->group(function (): void {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 });
 
-Route::middleware('auth')->group(function () {
+// Приглашения по токену (доступно гостям и авторизованным)
+Route::get('/invite/{token}', [TeamInvitationController::class, 'show'])->name('invites.show');
+
+// Защищённая зона для авторизованных пользователей
+Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    // Профиль и смена пароля (Модуль B)
     Route::get('/profile', [ProfileController::class, 'show'])->name('profile.show');
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/profile/password', [ProfileController::class, 'editPassword'])->name('profile.password');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
 
-    // Команды
+    // Управление мероприятиями (администратор, Модуль D — /events/new строго до /events/{event})
+    Route::get('/events/new', [EventManagementController::class, 'create'])->name('events.create');
+    Route::post('/events', [EventManagementController::class, 'store'])->name('events.store');
+    Route::get('/events/{event}/edit', [EventManagementController::class, 'edit'])->name('events.edit');
+    Route::put('/events/{event}', [EventManagementController::class, 'update'])->name('events.update');
+    Route::post('/events/{event}/status', [EventManagementController::class, 'changeStatus'])->name('events.status');
+    Route::delete('/events/{event}', [EventManagementController::class, 'destroy'])->name('events.destroy');
+
+    // Команды, заявки, членство и приглашения (Модуль C)
     Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
     Route::get('/teams/new', [TeamController::class, 'create'])->name('teams.create');
     Route::post('/teams', [TeamController::class, 'store'])->name('teams.store');
@@ -44,18 +59,23 @@ Route::middleware('auth')->group(function () {
     Route::get('/teams/{team}/edit', [TeamController::class, 'edit'])->name('teams.edit');
     Route::put('/teams/{team}', [TeamController::class, 'update'])->name('teams.update');
     Route::post('/teams/{team}/disband', [TeamController::class, 'disband'])->name('teams.disband');
-    Route::post('/teams/{team}/leave', [TeamController::class, 'leave'])->name('teams.leave');
-    Route::post('/teams/{team}/members/{user}/kick', [TeamController::class, 'kick'])->name('teams.members.kick');
-    Route::post('/teams/{team}/transfer-captain', [TeamController::class, 'transferCaptain'])->name('teams.transfer-captain');
 
-    // Заявки на вступление в команду
+    // Заявки на вступление
     Route::post('/teams/{team}/join-requests', [TeamJoinRequestController::class, 'store'])->name('teams.join-requests.store');
     Route::post('/join-requests/{joinRequest}/approve', [TeamJoinRequestController::class, 'approve'])->name('join-requests.approve');
     Route::post('/join-requests/{joinRequest}/reject', [TeamJoinRequestController::class, 'reject'])->name('join-requests.reject');
     Route::post('/join-requests/{joinRequest}/withdraw', [TeamJoinRequestController::class, 'withdraw'])->name('join-requests.withdraw');
 
-    // Пригласительные ссылки
+    // Членство и передача капитанства
+    Route::post('/teams/{team}/leave', [TeamController::class, 'leave'])->name('teams.leave');
+    Route::post('/teams/{team}/members/{user}/kick', [TeamController::class, 'kick'])->name('teams.members.kick');
+    Route::post('/teams/{team}/transfer-captain', [TeamController::class, 'transferCaptain'])->name('teams.transfer-captain');
+
+    // Приглашения
     Route::post('/teams/{team}/invitations', [TeamInvitationController::class, 'store'])->name('teams.invitations.store');
     Route::post('/invitations/{invitation}/revoke', [TeamInvitationController::class, 'revoke'])->name('invitations.revoke');
     Route::post('/invite/{token}/accept', [TeamInvitationController::class, 'accept'])->name('invites.accept');
 });
+
+// Страница конкретного мероприятия (строго после /events/new)
+Route::get('/events/{event}', [EventPublicController::class, 'show'])->name('events.show');
