@@ -72,4 +72,42 @@ class Event extends Model
             ->where('status', RegistrationStatus::Waitlisted)
             ->orderBy('waitlist_position');
     }
+
+    public function occupiedSeatsCount(): int
+    {
+        if (array_key_exists('confirmed_participants_sum', $this->attributes)) {
+            return (int) ($this->attributes['confirmed_participants_sum'] ?? 0);
+        }
+
+        if ($this->relationLoaded('confirmedRegistrations')) {
+            return (int) $this->confirmedRegistrations->sum('participants_count');
+        }
+
+        return (int) $this->confirmedRegistrations()->sum('participants_count');
+    }
+
+    public function freeSeatsCount(): int
+    {
+        return max(0, $this->max_participants - $this->occupiedSeatsCount());
+    }
+
+    public function statusBadgeClass(): string
+    {
+        return match ($this->status) {
+            EventStatus::RegistrationOpen => 'badge-open',
+            EventStatus::RegistrationClosed => 'badge-closed',
+            EventStatus::Completed => 'badge-completed',
+            EventStatus::Cancelled => 'badge-cancelled',
+            default => '',
+        };
+    }
+
+    public function formattedDuration(): string
+    {
+        $minutes = (int) $this->starts_at->diffInMinutes($this->ends_at);
+        $hours = intdiv($minutes, 60);
+        $rem = $minutes % 60;
+
+        return $rem > 0 ? "{$hours} ч {$rem} мин" : "{$hours} ч";
+    }
 }
