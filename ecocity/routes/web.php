@@ -1,10 +1,15 @@
 <?php
 
+use App\Http\Controllers\AdminAuditController;
+use App\Http\Controllers\AdminReportController;
+use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\AdminVolunteerApplicationController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EventAdminRegistrationController;
 use App\Http\Controllers\EventManagementController;
 use App\Http\Controllers\EventPublicController;
 use App\Http\Controllers\EventRegistrationController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\TeamController;
@@ -41,6 +46,22 @@ Route::middleware('auth')->group(function (): void {
     Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::get('/profile/password', [ProfileController::class, 'editPassword'])->name('profile.password');
     Route::put('/profile/password', [ProfileController::class, 'updatePassword'])->name('profile.password.update');
+
+    // Центр уведомлений (Модуль F)
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/read-all', [NotificationController::class, 'markAllAsRead'])->name('notifications.read-all');
+
+    // Администрирование и отчётность (Модуль F)
+    Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::post('/users/{user}/block', [AdminUserController::class, 'block'])->name('users.block');
+    Route::post('/users/{user}/unblock', [AdminUserController::class, 'unblock'])->name('users.unblock');
+    Route::get('/applications', [AdminVolunteerApplicationController::class, 'index'])->name('applications.index');
+    Route::post('/applications/{application}/approve', [AdminVolunteerApplicationController::class, 'approve'])->name('applications.approve');
+    Route::post('/applications/{application}/reject', [AdminVolunteerApplicationController::class, 'reject'])->name('applications.reject');
+    Route::get('/audit', [AdminAuditController::class, 'index'])->name('audit.index');
+    Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/export', [AdminReportController::class, 'export'])->name('reports.export');
 
     // Управление мероприятиями (администратор, Модуль D — /events/new строго до /events/{event})
     Route::get('/events/new', [EventManagementController::class, 'create'])->name('events.create');
