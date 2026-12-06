@@ -139,14 +139,19 @@ class EventManagementTest extends TestCase
             'cancel_reason' => $from === EventStatus::Cancelled ? 'Причина отмены мероприятия' : null,
         ]);
 
-        $this->actingAs($admin)
+        $response = $this->actingAs($admin)
             ->from(route('events.show', $event))
             ->post(route('events.status', $event), [
                 'status' => $to->value,
                 'reason' => 'Тестовая причина длиной более десяти символов',
-            ])
-            ->assertRedirect(route('events.show', $event))
-            ->assertSessionHasErrors('status');
+            ]);
+
+        if (in_array($from, [EventStatus::Completed, EventStatus::Cancelled], true)) {
+            $response->assertForbidden();
+        } else {
+            $response->assertRedirect(route('events.show', $event))
+                ->assertSessionHasErrors('status');
+        }
 
         $this->assertEquals($from, $event->fresh()->status);
     }
