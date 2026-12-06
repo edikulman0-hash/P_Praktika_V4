@@ -1,6 +1,10 @@
 <section class="card mb-2">
     <h2>Управление статусом и аудит мероприятия</h2>
 
+    @error('attendance')
+        <div class="alert alert-danger mb-2">{{ $message }}</div>
+    @enderror
+
     @if (! empty($allowedTransitions))
         <form method="POST" action="{{ route('events.status', $event) }}" class="mb-2">
             @csrf
@@ -43,7 +47,7 @@
                     <th>Команда</th>
                     <th>Статус</th>
                     <th>Участники (снимок)</th>
-                    <th>Примечание</th>
+                    <th>Примечание / Действия</th>
                 </tr>
             </thead>
             <tbody>
@@ -63,11 +67,60 @@
                             @endif
                         </td>
                         <td>{{ $reg->members->map(fn ($m) => $m->user?->name)->filter()->join(', ') ?: $reg->participants_count . ' чел.' }}</td>
-                        <td>{{ $reg->cancel_reason ?? '—' }}</td>
+                        <td>
+                            @if ($reg->status->isActive() && in_array($event->status, [\App\Enums\EventStatus::RegistrationOpen, \App\Enums\EventStatus::RegistrationClosed], true))
+                                <form method="POST" action="{{ route('registrations.exclude', $reg) }}" data-confirm="Исключить команду из мероприятия?">
+                                    @csrf
+                                    <div class="form-group">
+                                        <input type="text" name="reason" class="form-control" minlength="10" maxlength="255" placeholder="Причина исключения (от 10 симв.)" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-danger btn-sm">Исключить</button>
+                                </form>
+                            @else
+                                {{ $reg->cancel_reason ?? '—' }}
+                            @endif
+                        </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
+    @endif
+
+    @if ($event->status === \App\Enums\EventStatus::Completed)
+        <h3>Отметка присутствия участников</h3>
+        @if (! $canEditAttendance)
+            <div class="alert alert-info mb-2">
+                Срок редактирования отметок присутствия (7 дней после окончания мероприятия) истёк. Доступен только просмотр.
+            </div>
+        @endif
+
+        @foreach ($allRegistrations->where('status', \App\Enums\RegistrationStatus::Confirmed) as $confReg)
+            <div class="card mb-2">
+                <h4>Команда «{{ $confReg->team?->name ?? '—' }}» ({{ $confReg->members->count() }} чел.)</h4>
+                <form method="POST" action="{{ route('events.registrations.attendance', [$event, $confReg]) }}">
+                    @csrf
+                    <ul class="list-unstyled mb-2">
+                        @foreach ($confReg->members as $regMember)
+                            <li>
+                                <label class="checkbox-label">
+                                    <input
+                                        type="checkbox"
+                                        name="attended[]"
+                                        value="{{ $regMember->id }}"
+                                        @checked($regMember->attended)
+                                        @disabled(! $canEditAttendance)
+                                    >
+                                    <span>{{ $regMember->user?->name ?? 'Участник #' . $regMember->user_id }}</span>
+                                </label>
+                            </li>
+                        @endforeach
+                    </ul>
+                    @if ($canEditAttendance)
+                        <button type="submit" class="btn btn-primary btn-sm">Сохранить отметки присутствия</button>
+                    @endif
+                </form>
+            </div>
+        @endforeach
     @endif
 
     <h3>История смены статусов</h3>
