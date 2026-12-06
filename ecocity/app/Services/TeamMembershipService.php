@@ -3,14 +3,14 @@
 namespace App\Services;
 
 use App\Enums\JoinRequestStatus;
-use App\Models\AuditLog;
 use App\Models\Team;
 use App\Models\TeamJoinRequest;
 use App\Models\TeamMember;
 use App\Models\User;
+use App\Services\Teams\TeamAuditLogger;
+use App\Services\Teams\TeamCaptainService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class TeamMembershipService
@@ -19,6 +19,8 @@ class TeamMembershipService
         private readonly TeamEventSyncService $eventSyncService,
         private readonly NotificationService $notificationService,
         private readonly SiteStatsService $statsService,
+        private readonly TeamCaptainService $captainService,
+        private readonly TeamAuditLogger $auditLogger,
     ) {}
 
     /**
@@ -65,11 +67,9 @@ class TeamMembershipService
             ]);
         }
 
-        $newCount = $currentCount + 1;
-        $this->eventSyncService->syncOnMemberAdded($lockedTeam, $user, $newCount);
+        $this->eventSyncService->syncOnMemberAdded($lockedTeam, $user, $currentCount + 1);
 
         $now = now();
-
         TeamMember::create([
             'team_id' => $lockedTeam->id,
             'user_id' => $user->id,
@@ -77,7 +77,6 @@ class TeamMembershipService
             'joined_at' => $now,
         ]);
 
-        // Все остальные активные заявки пользователя в другие команды аннулируются (раздел 6.4)
         TeamJoinRequest::where('user_id', $user->id)
             ->where('status', JoinRequestStatus::Pending->value)
             ->update([
@@ -124,14 +123,12 @@ class TeamMembershipService
             $this->eventSyncService->assertCanRemoveMember($lockedTeam, $activeMembersCount);
 
             $now = now();
-
             if ($activeMembersCount === 1) {
                 $membership->update([
                     'is_captain' => false,
                     'left_at' => $now,
                     'leave_reason' => 'Команда расформирована',
                 ]);
-
                 $this->eventSyncService->cancelTeamRegistrations($lockedTeam->id, $user->id, 'Команда расформирована', $notifications);
                 $lockedTeam->update(['disbanded_at' => $now]);
                 $lockedTeam->invitations()->whereNull('revoked_at')->update(['revoked_at' => $now]);
@@ -145,9 +142,7 @@ class TeamMembershipService
                     'left_at' => $now,
                     'leave_reason' => 'Вышел сам',
                 ]);
-
                 $this->eventSyncService->syncOnMemberRemoved($lockedTeam->id, $user->id, $notifications);
-
                 if ($lockedTeam->captain && $lockedTeam->captain->id !== $user->id) {
                     $notifications[] = [
                         $lockedTeam->captain,
@@ -158,7 +153,7 @@ class TeamMembershipService
                 }
             }
 
-            $this->logAudit($user->id, 'team.member_left', Team::class, $lockedTeam->id, null, [
+            $this->auditLogger->log($user->id, 'team.member_left', Team::class, $lockedTeam->id, null, [
                 'user_id' => $user->id,
                 'disbanded' => $disbanded,
             ], $request);
@@ -215,7 +210,7 @@ class TeamMembershipService
 
             $this->eventSyncService->syncOnMemberRemoved($lockedTeam->id, $targetUser->id, $notifications);
 
-            $this->logAudit($captain->id, 'team.member_kicked', Team::class, $lockedTeam->id, null, [
+            $this->auditLogger->log($captain->id, 'team.member_kicked', Team::class, $lockedTeam->id, null, [
                 'target_user_id' => $targetUser->id,
             ], $request);
 
@@ -235,64 +230,7 @@ class TeamMembershipService
      */
     public function transferCaptain(User $captain, Team $team, User $newCaptain, Request $request): void
     {
-        if ($captain->id === $newCaptain->id) {
-            return;
-        }
-
-        $notifications = [];
-
-        DB::transaction(function () use ($captain, $team, $newCaptain, $request, &$notifications): void {
-            /** @var Team $lockedTeam */
-            $lockedTeam = Team::whereKey($team->id)->lockForUpdate()->firstOrFail();
-
-            $currentCaptainMembership = TeamMember::where('team_id', $lockedTeam->id)
-                ->where('user_id', $captain->id)
-                ->whereNull('left_at')
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            $newCaptainMembership = TeamMember::where('team_id', $lockedTeam->id)
-                ->where('user_id', $newCaptain->id)
-                ->whereNull('left_at')
-                ->lockForUpdate()
-                ->first();
-
-            if (! $newCaptainMembership) {
-                throw ValidationException::withMessages([
-                    'new_captain_id' => 'Выбранный пользователь не является активным участником команды.',
-                ]);
-            }
-
-            $currentCaptainMembership->update(['is_captain' => false]);
-            $newCaptainMembership->update(['is_captain' => true]);
-            $lockedTeam->update(['captain_id' => $newCaptain->id]);
-
-            $this->logAudit($captain->id, 'team.captain_transferred', Team::class, $lockedTeam->id, [
-                'captain_id' => $captain->id,
-            ], [
-                'captain_id' => $newCaptain->id,
-            ], $request);
-
-            $activeMembers = TeamMember::with('user')
-                ->where('team_id', $lockedTeam->id)
-                ->whereNull('left_at')
-                ->get();
-
-            foreach ($activeMembers as $member) {
-                if (! $member->user) {
-                    continue;
-                }
-
-                $notifications[] = [
-                    $member->user,
-                    'Права капитана команды переданы',
-                    "Новым капитаном команды «{$lockedTeam->name}» назначен(а) {$newCaptain->name}.",
-                    '/teams/'.$lockedTeam->id,
-                ];
-            }
-        });
-
-        $this->dispatchNotifications($notifications);
+        $this->captainService->transferCaptain($captain, $team, $newCaptain, $request);
     }
 
     /**
@@ -303,20 +241,5 @@ class TeamMembershipService
         foreach ($notifications as [$recipient, $title, $message, $url]) {
             $this->notificationService->notify($recipient, $title, $message, $url);
         }
-    }
-
-    private function logAudit(?int $userId, string $action, string $type, int $id, ?array $old, ?array $new, Request $request): void
-    {
-        AuditLog::create([
-            'user_id' => $userId,
-            'action' => $action,
-            'auditable_type' => $type,
-            'auditable_id' => $id,
-            'old_values' => $old,
-            'new_values' => $new,
-            'ip_address' => $request->ip(),
-            'user_agent' => Str::limit((string) $request->userAgent(), 512, ''),
-            'created_at' => now(),
-        ]);
     }
 }

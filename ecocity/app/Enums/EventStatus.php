@@ -20,4 +20,22 @@ enum EventStatus: string
             self::Cancelled => 'Отменено',
         };
     }
+
+    /**
+     * @return array<int, self>
+     */
+    public function allowedTransitions(): array
+    {
+        return match ($this) {
+            self::Draft => [self::RegistrationOpen, self::Cancelled],
+            self::RegistrationOpen => [self::Draft, self::RegistrationClosed, self::Cancelled],
+            self::RegistrationClosed => [self::RegistrationOpen, self::Completed, self::Cancelled],
+            self::Completed, self::Cancelled => [],
+        };
+    }
+
+    public function canTransitionTo(self $target): bool
+    {
+        return in_array($target, $this->allowedTransitions(), true);
+    }
 }
