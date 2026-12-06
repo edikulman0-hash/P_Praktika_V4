@@ -1,8 +1,10 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EventAdminRegistrationController;
 use App\Http\Controllers\EventManagementController;
 use App\Http\Controllers\EventPublicController;
+use App\Http\Controllers\EventRegistrationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\PublicSiteController;
 use App\Http\Controllers\TeamController;
@@ -15,17 +17,14 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/about', [PublicSiteController::class, 'about'])->name('about');
 Route::get('/events', [EventPublicController::class, 'index'])->name('events.index');
-
 Route::get('/volunteer', [VolunteerController::class, 'show'])->name('volunteer.show');
 Route::post('/volunteer', [VolunteerController::class, 'store'])->name('volunteer.store');
-
 Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
 
 // Аутентификация (Модуль B)
 Route::middleware('guest')->group(function (): void {
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
-
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.store');
 });
@@ -50,6 +49,12 @@ Route::middleware('auth')->group(function (): void {
     Route::put('/events/{event}', [EventManagementController::class, 'update'])->name('events.update');
     Route::post('/events/{event}/status', [EventManagementController::class, 'changeStatus'])->name('events.status');
     Route::delete('/events/{event}', [EventManagementController::class, 'destroy'])->name('events.destroy');
+
+    // Регистрация команд на мероприятия и управление присутствием (Модуль E)
+    Route::post('/events/{event}/registrations', [EventRegistrationController::class, 'store'])->name('events.registrations.store');
+    Route::post('/registrations/{registration}/cancel', [EventRegistrationController::class, 'cancel'])->name('registrations.cancel');
+    Route::post('/registrations/{registration}/exclude', [EventAdminRegistrationController::class, 'exclude'])->name('registrations.exclude');
+    Route::post('/events/{event}/registrations/{registration}/attendance', [EventAdminRegistrationController::class, 'updateAttendance'])->name('events.registrations.attendance');
 
     // Команды, заявки, членство и приглашения (Модуль C)
     Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');

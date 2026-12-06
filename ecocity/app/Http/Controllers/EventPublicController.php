@@ -147,11 +147,14 @@ class EventPublicController extends Controller
         $userTeamMembership = null;
         $teamActiveRegistration = null;
         $userInSnapshot = false;
+        $teamActiveMembersCount = 0;
 
         if ($user && ! $isAdmin) {
-            $userTeamMembership = $user->activeMembership()->with('team')->first();
+            $userTeamMembership = $user->activeMembership()->with('team.activeMembers')->first();
 
-            if ($userTeamMembership) {
+            if ($userTeamMembership && $userTeamMembership->team) {
+                $teamActiveMembersCount = $userTeamMembership->team->activeMembers->count();
+
                 $teamActiveRegistration = EventRegistration::where('event_id', $event->id)
                     ->where('team_id', $userTeamMembership->team_id)
                     ->whereIn('status', [RegistrationStatus::Confirmed->value, RegistrationStatus::Waitlisted->value])
@@ -166,6 +169,15 @@ class EventPublicController extends Controller
             }
         }
 
+        $now = now();
+        $isRegistrationWindowActive = $event->status === EventStatus::RegistrationOpen
+            && $event->registration_starts_at->lte($now)
+            && $event->registration_ends_at->gte($now);
+
+        $canEditAttendance = $isAdmin
+            && $event->status === EventStatus::Completed
+            && $event->ends_at->addDays(7)->gte($now);
+
         return view('events.show', [
             'event' => $event,
             'timezone' => $tz,
@@ -174,7 +186,11 @@ class EventPublicController extends Controller
             'allRegistrations' => $allRegistrations,
             'userTeamMembership' => $userTeamMembership,
             'teamActiveRegistration' => $teamActiveRegistration,
+            'teamActiveMembersCount' => $teamActiveMembersCount,
             'userInSnapshot' => $userInSnapshot,
+            'isRegistrationWindowActive' => $isRegistrationWindowActive,
+            'canEditAttendance' => $canEditAttendance,
+            'minTeamSize' => (int) config('ecocity.min_team_size', 2),
         ]);
     }
 }
