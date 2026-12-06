@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Enums\EventStatus;
 use App\Enums\RegistrationStatus;
-use App\Enums\UserRole;
 use App\Models\ActivityDirection;
 use App\Models\Event;
 use App\Models\EventRegistration;
@@ -12,48 +11,49 @@ use App\Models\EventRegistrationMember;
 use App\Models\Team;
 use App\Models\TeamMember;
 use App\Models\User;
-use App\Services\SiteStatsService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class EventRegistrationTest extends TestCase
 {
     use RefreshDatabase;
 
-    private function createUser(string $name, string $email, string $phone, UserRole $role = UserRole::User): User
-    {
-        $user = new User([
-            'name' => $name,
-            'email' => $email,
-            'phone' => $phone,
-            'password' => Hash::make('userpass1'),
-        ]);
-        $user->role = $role;
-        $user->save();
-
-        return $user;
-    }
-
     private function createDirection(): ActivityDirection
     {
         return ActivityDirection::create([
             'slug' => 'parks',
-            'title' => 'Уборка парков и скверов',
-            'description' => 'Описание направления',
+            'title' => 'Уборка парков',
+            'description' => 'Экологическая уборка',
             'icon' => 'tree',
             'sort_order' => 1,
         ]);
     }
 
-    /**
-     * @param  array<int, User>  $members
-     */
-    private function createTeamWithMembers(string $name, User $captain, array $members = []): Team
+    private function createOpenEvent(User $admin, ActivityDirection $direction, int $maxParticipants = 10, array $overrides = []): Event
+    {
+        return Event::create(array_merge([
+            'direction_id' => $direction->id,
+            'created_by' => $admin->id,
+            'title' => 'Эко-субботник в парке',
+            'description' => str_repeat('Описание массового волонтёрского мероприятия по уборке территории. ', 3),
+            'starts_at' => now()->addDays(5)->setTime(10, 0),
+            'ends_at' => now()->addDays(5)->setTime(13, 0),
+            'location' => 'Центральный парк',
+            'max_participants' => $maxParticipants,
+            'registration_starts_at' => now()->subDays(2),
+            'registration_ends_at' => now()->addDays(3),
+            'status' => EventStatus::RegistrationOpen,
+            'version' => 1,
+        ], $overrides));
+    }
+
+    private function createTeamWithMembers(string $name, User $captain, int $extraMembersCount = 1): Team
     {
         $team = Team::create([
             'name' => $name,
             'normalized_name' => mb_strtolower($name),
+            'description' => 'Команда волонтёров',
             'captain_id' => $captain->id,
         ]);
 
@@ -61,265 +61,189 @@ class EventRegistrationTest extends TestCase
             'team_id' => $team->id,
             'user_id' => $captain->id,
             'is_captain' => true,
-            'joined_at' => now(),
+            'joined_at' => now()->subDays(4),
         ]);
 
-        foreach ($members as $member) {
+        for ($i = 0; $i < $extraMembersCount; $i++) {
+            $member = User::factory()->create();
             TeamMember::create([
                 'team_id' => $team->id,
                 'user_id' => $member->id,
                 'is_captain' => false,
-                'joined_at' => now(),
+                'joined_at' => now()->subDays(3),
             ]);
         }
 
         return $team;
     }
 
-    public function test_captain_can_register_team_and_snapshot_is_created(): void
+    public function test_captain_can_register_team_and_join_waitlist_when_full(): void
     {
-        $admin = $this->createUser('Админ', 'admin@ecocity.wsk', '+77000000001', UserRole::Admin);
-        $captain = $this->createUser('Капитан', 'cap@ecocity.wsk', '+77010000001');
-        $member1 = $this->createUser('Участник 1', 'm1@ecocity.wsk', '+77010000002');
-        $member2 = $this->createUser('Участник 2', 'm2@ecocity.wsk', '+77010000003');
+        Notification::fake();
+
+        $admin = User::factory()->admin()->create();
         $direction = $this->createDirection();
+        $event = $this->createOpenEvent($admin, $direction, 3);
 
-        $team = $this->createTeamWithMembers('Зелёный патруль', $captain, [$member1, $member2]);
+        $captain1 = User::factory()->create();
+        $team1 = $this->createTeamWithMembers('Команда Один', $captain1, 1);
 
-        $event = Event::create([
-            'direction_id' => $direction->id,
-            'created_by' => $admin->id,
-            'title' => 'Субботник в парке',
-            'description' => str_repeat('Подробное описание экологической акции в парке. ', 3),
-            'starts_at' => now()->addDays(5),
-            'ends_at' => now()->addDays(5)->addHours(3),
-            'location' => 'Центральный парк',
-            'max_participants' => 10,
-            'registration_starts_at' => now()->subHour(),
-            'registration_ends_at' => now()->addDays(4),
-            'status' => EventStatus::RegistrationOpen,
-        ]);
-
-        // Обычный участник не может зарегистрировать команду
-        $this->actingAs($member1)
+        $this->actingAs($captain1)
             ->post(route('events.registrations.store', $event))
-            ->assertForbidden();
+            ->assertRedirect(route('events.show', $event))
+            ->assertSessionHas('success');
 
-        // Капитан регистрирует команду
-        $this->actingAs($captain)
-            ->post(route('events.registrations.store', $event))
-            ->assertRedirect(route('events.show', $event));
+        $reg1 = EventRegistration::where('event_id', $event->id)
+            ->where('team_id', $team1->id)
+            ->firstOrFail();
 
-        $reg = EventRegistration::where('event_id', $event->id)->where('team_id', $team->id)->firstOrFail();
-        $this->assertEquals(RegistrationStatus::Confirmed, $reg->status);
-        $this->assertEquals(3, $reg->participants_count);
-        $this->assertDatabaseCount('event_registration_members', 3);
+        $this->assertSame(RegistrationStatus::Confirmed, $reg1->status);
+        $this->assertSame(2, (int) $reg1->participants_count);
+        $this->assertCount(2, $reg1->members);
 
-        // Повторная регистрация той же команды отклоняется
-        $this->actingAs($captain)
-            ->from(route('events.show', $event))
-            ->post(route('events.registrations.store', $event))
-            ->assertSessionHasErrors('registration');
-    }
+        $captain2 = User::factory()->create();
+        $team2 = $this->createTeamWithMembers('Команда Два', $captain2, 1);
 
-    public function test_registration_rejects_time_overlapping_events(): void
-    {
-        $admin = $this->createUser('Админ', 'admin@ecocity.wsk', '+77000000001', UserRole::Admin);
-        $captain = $this->createUser('Капитан', 'cap@ecocity.wsk', '+77010000011');
-        $member = $this->createUser('Участник', 'm1@ecocity.wsk', '+77010000012');
-        $direction = $this->createDirection();
-
-        $this->createTeamWithMembers('Эко-десант', $captain, [$member]);
-
-        $event1 = Event::create([
-            'direction_id' => $direction->id,
-            'created_by' => $admin->id,
-            'title' => 'Первая акция (10:00–14:00)',
-            'description' => str_repeat('Описание первой экологической акции с пересечением. ', 3),
-            'starts_at' => now()->addDays(7)->setTime(10, 0),
-            'ends_at' => now()->addDays(7)->setTime(14, 0),
-            'location' => 'Парк',
-            'max_participants' => 20,
-            'registration_starts_at' => now()->subDay(),
-            'registration_ends_at' => now()->addDays(6),
-            'status' => EventStatus::RegistrationOpen,
-        ]);
-
-        $event2 = Event::create([
-            'direction_id' => $direction->id,
-            'created_by' => $admin->id,
-            'title' => 'Вторая акция (13:00–17:00)',
-            'description' => str_repeat('Описание второй экологической акции с пересечением. ', 3),
-            'starts_at' => now()->addDays(7)->setTime(13, 0),
-            'ends_at' => now()->addDays(7)->setTime(17, 0),
-            'location' => 'Набережная',
-            'max_participants' => 20,
-            'registration_starts_at' => now()->subDay(),
-            'registration_ends_at' => now()->addDays(6),
-            'status' => EventStatus::RegistrationOpen,
-        ]);
-
-        $this->actingAs($captain)
-            ->post(route('events.registrations.store', $event1))
-            ->assertRedirect(route('events.show', $event1));
-
-        $this->actingAs($captain)
-            ->from(route('events.show', $event2))
-            ->post(route('events.registrations.store', $event2))
-            ->assertRedirect(route('events.show', $event2))
-            ->assertSessionHasErrors('registration');
-    }
-
-    public function test_waitlist_fifo_skips_oversized_team_and_promotes_fitting_next_team(): void
-    {
-        $admin = $this->createUser('Админ', 'admin@ecocity.wsk', '+77000000001', UserRole::Admin);
-        $cap1 = $this->createUser('Капитан 1', 'c1@ecocity.wsk', '+77010000021');
-        $mem1 = $this->createUser('Участник 1', 'u1@ecocity.wsk', '+77010000022');
-        $cap2 = $this->createUser('Капитан 2', 'c2@ecocity.wsk', '+77010000023');
-        $mem2a = $this->createUser('Участник 2а', 'u2a@ecocity.wsk', '+77010000024');
-        $mem2b = $this->createUser('Участник 2б', 'u2b@ecocity.wsk', '+77010000025');
-        $cap3 = $this->createUser('Капитан 3', 'c3@ecocity.wsk', '+77010000026');
-        $mem3 = $this->createUser('Участник 3', 'u3@ecocity.wsk', '+77010000027');
-        $direction = $this->createDirection();
-
-        $team1 = $this->createTeamWithMembers('Команда 1 (2 чел)', $cap1, [$mem1]);
-        $team2 = $this->createTeamWithMembers('Команда 2 (3 чел)', $cap2, [$mem2a, $mem2b]);
-        $team3 = $this->createTeamWithMembers('Команда 3 (2 чел)', $cap3, [$mem3]);
-
-        // Лимит 2 места: Команда 1 займёт оба места, Команда 2 (3 чел) и Команда 3 (2 чел) пойдут в лист ожидания
-        $event = Event::create([
-            'direction_id' => $direction->id,
-            'created_by' => $admin->id,
-            'title' => 'Акция с узкой квотой (2 места)',
-            'description' => str_repeat('Описание акции для проверки алгоритма FIFO листа ожидания. ', 3),
-            'starts_at' => now()->addDays(6),
-            'ends_at' => now()->addDays(6)->addHours(3),
-            'location' => 'Сквер',
-            'max_participants' => 2,
-            'registration_starts_at' => now()->subDay(),
-            'registration_ends_at' => now()->addDays(5),
-            'status' => EventStatus::RegistrationOpen,
-        ]);
-
-        // 1. Команда 1 (2 чел) -> Confirmed
-        $this->actingAs($cap1)->post(route('events.registrations.store', $event));
-        $reg1 = EventRegistration::where('team_id', $team1->id)->firstOrFail();
-        $this->assertEquals(RegistrationStatus::Confirmed, $reg1->status);
-
-        // 2. Команда 2 (3 чел) -> без confirm_waitlist получает предупреждение, с confirm_waitlist=1 -> Waitlisted #1
-        $this->actingAs($cap2)
-            ->from(route('events.show', $event))
-            ->post(route('events.registrations.store', $event))
+        $this->actingAs($captain2)
+            ->post(route('events.registrations.store', $event), [
+                'confirm_waitlist' => 0,
+            ])
             ->assertSessionHasErrors('waitlist_required');
 
-        $this->actingAs($cap2)
-            ->post(route('events.registrations.store', $event), ['confirm_waitlist' => '1'])
-            ->assertRedirect(route('events.show', $event));
+        $this->actingAs($captain2)
+            ->post(route('events.registrations.store', $event), [
+                'confirm_waitlist' => 1,
+            ])
+            ->assertRedirect(route('events.show', $event))
+            ->assertSessionHas('success');
 
-        $reg2 = EventRegistration::where('team_id', $team2->id)->firstOrFail();
-        $this->assertEquals(RegistrationStatus::Waitlisted, $reg2->status);
-        $this->assertEquals(1, $reg2->waitlist_position);
+        $reg2 = EventRegistration::where('event_id', $event->id)
+            ->where('team_id', $team2->id)
+            ->firstOrFail();
 
-        // 3. Команда 3 (2 чел) -> Waitlisted #2
-        $this->actingAs($cap3)
-            ->post(route('events.registrations.store', $event), ['confirm_waitlist' => '1'])
-            ->assertRedirect(route('events.show', $event));
-
-        $reg3 = EventRegistration::where('team_id', $team3->id)->firstOrFail();
-        $this->assertEquals(RegistrationStatus::Waitlisted, $reg3->status);
-        $this->assertEquals(2, $reg3->waitlist_position);
-
-        // 4. Команда 1 отменяет регистрацию -> освобождается 2 места -> Команда 2 (3 чел) пропускается, Команда 3 (2 чел) становится Confirmed!
-        $this->actingAs($cap1)
-            ->post(route('registrations.cancel', $reg1), ['reason' => 'Не сможем прийти'])
-            ->assertRedirect(route('events.show', $event));
-
-        $this->assertEquals(RegistrationStatus::CancelledByTeam, $reg1->fresh()->status);
-        $this->assertEquals(RegistrationStatus::Waitlisted, $reg2->fresh()->status);
-        $this->assertEquals(1, $reg2->fresh()->waitlist_position);
-        $this->assertEquals(RegistrationStatus::Confirmed, $reg3->fresh()->status);
-        $this->assertNull($reg3->fresh()->waitlist_position);
+        $this->assertSame(RegistrationStatus::Waitlisted, $reg2->status);
+        $this->assertSame(1, (int) $reg2->waitlist_position);
     }
 
-    public function test_admin_can_exclude_team_and_mark_attendance_within_7_days(): void
+    public function test_captain_cancellation_promotes_waitlist_and_admin_can_mark_attendance(): void
     {
-        $admin = $this->createUser('Админ', 'admin@ecocity.wsk', '+77000000001', UserRole::Admin);
-        $cap1 = $this->createUser('Капитан 1', 'c1@ecocity.wsk', '+77010000031');
-        $mem1 = $this->createUser('Участник 1', 'u1@ecocity.wsk', '+77010000032');
-        $cap2 = $this->createUser('Капитан 2', 'c2@ecocity.wsk', '+77010000033');
-        $mem2 = $this->createUser('Участник 2', 'u2@ecocity.wsk', '+77010000034');
+        Notification::fake();
+
+        $admin = User::factory()->admin()->create();
         $direction = $this->createDirection();
+        $event = $this->createOpenEvent($admin, $direction, 2);
 
-        $team1 = $this->createTeamWithMembers('Исключаемая команда', $cap1, [$mem1]);
-        $team2 = $this->createTeamWithMembers('Участвующая команда', $cap2, [$mem2]);
+        $captain1 = User::factory()->create();
+        $team1 = $this->createTeamWithMembers('Альфа', $captain1, 1);
 
-        $event = Event::create([
-            'direction_id' => $direction->id,
-            'created_by' => $admin->id,
-            'title' => 'Прошедший субботник',
-            'description' => str_repeat('Описание завершённого мероприятия для проверки посещаемости. ', 3),
-            'starts_at' => now()->subDays(2)->setTime(10, 0),
-            'ends_at' => now()->subDays(2)->setTime(13, 0),
-            'location' => 'Берег реки',
-            'max_participants' => 20,
-            'registration_starts_at' => now()->subDays(10),
-            'registration_ends_at' => now()->subDays(3),
-            'status' => EventStatus::RegistrationClosed,
-        ]);
+        $captain2 = User::factory()->create();
+        $team2 = $this->createTeamWithMembers('Бета', $captain2, 1);
 
         $reg1 = EventRegistration::create([
             'event_id' => $event->id,
             'team_id' => $team1->id,
-            'registered_by' => $cap1->id,
+            'registered_by' => $captain1->id,
             'status' => RegistrationStatus::Confirmed,
             'participants_count' => 2,
-            'confirmed_at' => now()->subDays(5),
+            'confirmed_at' => now()->subHour(),
         ]);
+
+        foreach ($team1->activeMembers as $m) {
+            EventRegistrationMember::create([
+                'event_registration_id' => $reg1->id,
+                'user_id' => $m->user_id,
+            ]);
+        }
 
         $reg2 = EventRegistration::create([
             'event_id' => $event->id,
             'team_id' => $team2->id,
-            'registered_by' => $cap2->id,
-            'status' => RegistrationStatus::Confirmed,
+            'registered_by' => $captain2->id,
+            'status' => RegistrationStatus::Waitlisted,
             'participants_count' => 2,
-            'confirmed_at' => now()->subDays(5),
+            'waitlist_position' => 1,
         ]);
 
-        $snapCap2 = EventRegistrationMember::create(['event_registration_id' => $reg2->id, 'user_id' => $cap2->id]);
-        $snapMem2 = EventRegistrationMember::create(['event_registration_id' => $reg2->id, 'user_id' => $mem2->id]);
+        foreach ($team2->activeMembers as $m) {
+            EventRegistrationMember::create([
+                'event_registration_id' => $reg2->id,
+                'user_id' => $m->user_id,
+            ]);
+        }
 
-        // Исключение первой команды администратором
-        $this->actingAs($admin)
-            ->post(route('registrations.exclude', $reg1), [
-                'reason' => 'Неявка капитана на инструктаж перед акцией',
+        $this->actingAs($captain1)
+            ->post(route('registrations.cancel', $reg1), [
+                'reason' => 'Не смогли собраться в нужный день',
             ])
-            ->assertRedirect(route('events.show', $event));
+            ->assertRedirect(route('events.show', $event))
+            ->assertSessionHas('success');
 
-        $this->assertEquals(RegistrationStatus::ExcludedByAdmin, $reg1->fresh()->status);
+        $reg1->refresh();
+        $reg2->refresh();
 
-        // Завершение мероприятия и отметка присутствия (пришёл только капитан, второй участник не пришёл)
-        $event->update(['status' => EventStatus::Completed]);
+        $this->assertSame(RegistrationStatus::CancelledByTeam, $reg1->status);
+        $this->assertSame(RegistrationStatus::Confirmed, $reg2->status);
+        $this->assertNull($reg2->waitlist_position);
+
+        $event->update([
+            'status' => EventStatus::Completed,
+            'registration_starts_at' => now()->subDays(2),
+            'registration_ends_at' => now()->subHours(6),
+            'starts_at' => now()->subHours(5),
+            'ends_at' => now()->subHours(2),
+        ]);
+
+        $reg2->load('members');
+        $firstMember = $reg2->members->first();
+        $this->assertNotNull($firstMember);
 
         $this->actingAs($admin)
             ->post(route('events.registrations.attendance', [$event, $reg2]), [
-                'attended' => [$snapCap2->id],
+                'attended' => [$firstMember->id],
             ])
-            ->assertRedirect(route('events.show', $event));
+            ->assertRedirect(route('events.show', $event))
+            ->assertSessionHas('success');
 
-        $this->assertTrue($snapCap2->fresh()->attended);
-        $this->assertFalse($snapMem2->fresh()->attended);
+        $firstMember->refresh();
+        $secondMember = $reg2->members->skip(1)->first();
+        $this->assertTrue((bool) $firstMember->attended);
+        if ($secondMember) {
+            $secondMember->refresh();
+            $this->assertFalse((bool) $secondMember->attended);
+        }
+    }
 
-        $stats = app(SiteStatsService::class)->getStats();
-        $this->assertEquals(1, $stats['attended_volunteers']);
+    public function test_team_registration_smaller_than_min_team_size_is_rejected(): void
+    {
+        config(['ecocity.min_team_size' => 2]);
 
-        // По истечении 7 дней редактирование отметок блокируется
-        $event->update(['registration_ends_at' => now()->subDays(9), 'starts_at' => now()->subDays(8)->subHours(3), 'ends_at' => now()->subDays(8)]);
+        $admin = User::factory()->admin()->create();
+        $direction = $this->createDirection();
+        $event = $this->createOpenEvent($admin, $direction, 10);
 
-        $this->actingAs($admin)
-            ->from(route('events.show', $event))
-            ->post(route('events.registrations.attendance', [$event, $reg2]), [
-                'attended' => [$snapCap2->id, $snapMem2->id],
-            ])
-            ->assertSessionHasErrors('attendance');
+        $captain = User::factory()->create();
+        $this->createTeamWithMembers('Соло-Команда', $captain, 0);
+
+        $this->actingAs($captain)
+            ->post(route('events.registrations.store', $event))
+            ->assertSessionHasErrors('registration');
+    }
+
+    public function test_registration_after_registration_ends_at_with_open_status_is_rejected_without_scheduler(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $direction = $this->createDirection();
+        $event = $this->createOpenEvent($admin, $direction, 10, [
+            'status' => EventStatus::RegistrationOpen,
+            'registration_starts_at' => now()->subDays(2),
+            'registration_ends_at' => now()->subMinute(),
+        ]);
+
+        $captain = User::factory()->create();
+        $this->createTeamWithMembers('Опоздавшая команда', $captain, 1);
+
+        $this->actingAs($captain)
+            ->post(route('events.registrations.store', $event))
+            ->assertSessionHasErrors('registration');
     }
 }

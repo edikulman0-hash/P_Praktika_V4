@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Enums\VolunteerApplicationStatus;
-use App\Http\Requests\Admin\ApproveVolunteerApplicationRequest;
 use App\Http\Requests\Admin\RejectVolunteerApplicationRequest;
 use App\Models\VolunteerApplication;
 use App\Services\Admin\VolunteerApplicationReviewService;
@@ -13,59 +12,69 @@ use Illuminate\View\View;
 
 class AdminVolunteerApplicationController extends Controller
 {
-    public function __construct(private readonly VolunteerApplicationReviewService $reviewService) {}
+    public function __construct(
+        private readonly VolunteerApplicationReviewService $reviewService,
+    ) {}
 
     public function index(Request $request): View
     {
-        if (! $request->user()?->isAdmin()) {
-            abort(403);
+        abort_unless($request->user()?->isAdmin(), 403);
+
+        $status = (string) $request->input('status', '');
+        $search = trim((string) $request->input('search', ''));
+
+        $query = VolunteerApplication::query()
+            ->with(['direction', 'reviewer', 'createdUser'])
+            ->orderByDesc('id');
+
+        if ($status !== '' && VolunteerApplicationStatus::tryFrom($status) !== null) {
+            $query->where('status', $status);
         }
 
-        $query = VolunteerApplication::with(['direction', 'reviewer', 'createdUser'])
-            ->orderByRaw("CASE status WHEN 'pending' THEN 0 ELSE 1 END")
-            ->orderByDesc('created_at');
-
-        if ($statusFilter = $request->string('status')->trim()->toString()) {
-            $statusEnum = VolunteerApplicationStatus::tryFrom($statusFilter);
-            if ($statusEnum !== null) {
-                $query->where('status', $statusEnum->value);
-            }
-        }
-
-        if ($search = $request->string('q')->trim()->toString()) {
-            $escaped = addcslashes($search, '%_\\');
-            $query->where(function ($q) use ($escaped): void {
-                $q->where('full_name', 'like', "%{$escaped}%")
-                    ->orWhere('email', 'like', "%{$escaped}%")
-                    ->orWhere('phone', 'like', "%{$escaped}%");
+        if ($search !== '') {
+            $query->where(function ($builder) use ($search): void {
+                $builder->where('full_name', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('team_name', 'like', "%{$search}%");
             });
         }
 
+        $applications = $query->paginate(15)->withQueryString();
+
         return view('admin.applications.index', [
-            'applications' => $query->paginate(20)->withQueryString(),
+            'applications' => $applications,
             'statuses' => VolunteerApplicationStatus::cases(),
+            'status' => $status,
+            'search' => $search,
             'timezone' => config('ecocity.display_timezone', 'Asia/Almaty'),
         ]);
     }
 
-    public function approve(ApproveVolunteerApplicationRequest $request, VolunteerApplication $application): RedirectResponse
+    public function approve(Request $request, VolunteerApplication $application): RedirectResponse
     {
-        $result = $this->reviewService->approve($request->user(), $application, $request);
+        abort_unless($request->user()?->isAdmin(), 403);
 
-        return redirect()
+        $result = $this->reviewService->approve($application, $request->user(), $request);
+
+        $redirect = redirect()
             ->route('applications.index')
-            ->with('success', __('ecocity.messages.application_approved'))
-            ->with('created_volunteer_credentials', [
-                'email' => $result['user']->email,
-                'password' => $result['temporary_password'],
-            ]);
+            ->with('success', __('ecocity.messages.application_approved'));
+
+        if (! empty($result['team_warning'])) {
+            $redirect->with('warning', $result['team_warning']);
+        }
+
+        return $redirect;
     }
 
     public function reject(RejectVolunteerApplicationRequest $request, VolunteerApplication $application): RedirectResponse
     {
+        abort_unless($request->user()?->isAdmin(), 403);
+
         $this->reviewService->reject(
-            $request->user(),
             $application,
+            $request->user(),
             (string) $request->validated('reason'),
             $request
         );
