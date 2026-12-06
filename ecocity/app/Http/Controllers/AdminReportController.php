@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\Admin\ReportFilterRequest;
 use App\Models\ActivityDirection;
+use App\Models\Event;
 use App\Services\Admin\ReportService;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
@@ -12,43 +13,50 @@ class AdminReportController extends Controller
 {
     public function __construct(private readonly ReportService $reportService) {}
 
-    public function index(ReportFilterRequest $request): View
+    public function index(Request $request): View
     {
-        $validated = $request->validated();
-        $dateFrom = $validated['date_from'] ?? null;
-        $dateTo = $validated['date_to'] ?? null;
-        $directionId = isset($validated['direction_id']) ? (int) $validated['direction_id'] : null;
+        abort_unless($request->user()?->isAdmin(), 403);
 
-        $baseExportQuery = array_filter([
-            'date_from' => $dateFrom,
-            'date_to' => $dateTo,
-            'direction_id' => $directionId,
-        ], static fn (mixed $v): bool => $v !== null && $v !== '');
+        $tz = (string) config('ecocity.display_timezone', 'Asia/Almaty');
+        $directionId = $request->filled('direction_id') ? (int) $request->input('direction_id') : null;
+        $dateFrom = $request->filled('date_from') ? (string) $request->input('date_from') : null;
+        $dateTo = $request->filled('date_to') ? (string) $request->input('date_to') : null;
+
+        $report = $this->reportService->buildReportData($directionId, $dateFrom, $dateTo, $tz);
 
         return view('admin.reports.index', [
-            'report' => $this->reportService->build($dateFrom, $dateTo, $directionId),
+            'events' => $report['events'],
+            'teams' => $report['teams'],
             'directions' => ActivityDirection::orderBy('sort_order')->get(),
-            'dateFrom' => $dateFrom,
-            'dateTo' => $dateTo,
-            'directionId' => $directionId,
-            'exportUrls' => [
-                'events' => route('reports.export', array_merge($baseExportQuery, ['type' => 'events'])),
-                'teams' => route('reports.export', array_merge($baseExportQuery, ['type' => 'teams'])),
-                'volunteers' => route('reports.export', array_merge($baseExportQuery, ['type' => 'volunteers'])),
-                'applications' => route('reports.export', array_merge($baseExportQuery, ['type' => 'applications'])),
+            'totals' => $report['totals'],
+            'timezone' => $tz,
+            'filters' => [
+                'direction_id' => $directionId,
+                'date_from' => $dateFrom,
+                'date_to' => $dateTo,
             ],
-            'timezone' => config('ecocity.display_timezone', 'Asia/Almaty'),
         ]);
     }
 
-    public function export(ReportFilterRequest $request): StreamedResponse
+    public function export(Request $request): StreamedResponse
     {
-        $validated = $request->validated();
-        $type = $validated['type'] ?? 'events';
-        $dateFrom = $validated['date_from'] ?? null;
-        $dateTo = $validated['date_to'] ?? null;
-        $directionId = isset($validated['direction_id']) ? (int) $validated['direction_id'] : null;
+        abort_unless($request->user()?->isAdmin(), 403);
 
-        return $this->reportService->exportCsv($type, $dateFrom, $dateTo, $directionId);
+        $tz = (string) config('ecocity.display_timezone', 'Asia/Almaty');
+        $type = (string) $request->input('type', 'events');
+        $directionId = $request->filled('direction_id') ? (int) $request->input('direction_id') : null;
+        $dateFrom = $request->filled('date_from') ? (string) $request->input('date_from') : null;
+        $dateTo = $request->filled('date_to') ? (string) $request->input('date_to') : null;
+
+        return $this->reportService->exportCsv($type, $directionId, $dateFrom, $dateTo, $tz);
+    }
+
+    public function exportEvent(Request $request, Event $event): StreamedResponse
+    {
+        abort_unless($request->user()?->isAdmin(), 403);
+
+        $tz = (string) config('ecocity.display_timezone', 'Asia/Almaty');
+
+        return $this->reportService->exportEventCsv($event, $tz);
     }
 }

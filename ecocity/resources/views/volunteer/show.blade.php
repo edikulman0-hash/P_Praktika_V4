@@ -1,191 +1,161 @@
 @extends('layouts.app')
 
-@section('title', 'Как стать волонтёром — EcoCity')
-@section('meta_description', 'Пошаговая инструкция и форма предварительной заявки волонтёра платформы EcoCity.')
+@section('title', 'Стать волонтёром — EcoCity')
 
 @section('content')
-    <div class="card mb-3">
-        <div class="hero-grid">
-            <div>
-                <h1>Как стать волонтёром EcoCity</h1>
-                <p>
-                    Стать частью экологического движения может каждый житель города старше 16 лет. Вы можете участвовать
-                    индивидуально или вместе с друзьями, коллегами и одногруппниками в составе команды.
-                </p>
-                <div class="grid-2 mt-2">
-                    <div>
-                        <h3>1. Подайте заявку</h3>
-                        <p class="text-muted mb-0">Заполните анкету волонтёра или зарегистрируйте учётную запись на сайте.</p>
-                    </div>
-                    <div>
-                        <h3>2. Выберите команду</h3>
-                        <p class="text-muted mb-0">Вступите в существующую команду или создайте собственную от 2 человек.</p>
-                    </div>
-                </div>
-            </div>
-            <div>
-                <img src="{{ asset('assets/images/volunteer.jpg') }}" alt="Волонтёр EcoCity" class="hero-image">
-            </div>
-        </div>
+<div class="section-header">
+    <div>
+        <h1>Стать волонтёром</h1>
+        <p class="form-hint">Заполните анкету участника экологических инициатив EcoCity.</p>
     </div>
+</div>
 
-    @guest
-        <div class="card auth-box">
-            <h2>Предварительная заявка волонтёра</h2>
-            <p class="text-muted mb-2">
-                После одобрения заявки администратором на вашу электронную почту придёт письмо с данными для входа.
-            </p>
+<div class="card">
+    <form method="POST" action="{{ route('volunteer.store') }}" class="form-grid">
+        @csrf
 
-            <form method="POST" action="{{ route('volunteer.store') }}" novalidate>
-                @csrf
-
-                <div class="form-group">
-                    <label class="form-label" for="full_name">ФИО</label>
-                    <input
-                        id="full_name"
-                        type="text"
-                        name="full_name"
-                        value="{{ old('full_name') }}"
-                        class="form-control @error('full_name') is-invalid @enderror"
-                        @error('full_name') aria-describedby="full_name_error" @enderror
-                        required
-                    >
-                    @error('full_name')
-                        <span id="full_name_error" class="form-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="email">Электронная почта</label>
-                    <input
-                        id="email"
-                        type="email"
-                        name="email"
-                        value="{{ old('email') }}"
-                        class="form-control @error('email') is-invalid @enderror"
-                        @error('email') aria-describedby="email_error" @enderror
-                        required
-                    >
-                    @error('email')
-                        <span id="email_error" class="form-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="phone">Телефон</label>
-                    <input
-                        id="phone"
-                        type="tel"
-                        name="phone"
-                        value="{{ old('phone') }}"
-                        placeholder="+7 (701) 123-45-67"
-                        class="form-control @error('phone') is-invalid @enderror"
-                        @error('phone') aria-describedby="phone_error" @enderror
-                        required
-                    >
-                    @error('phone')
-                        <span id="phone_error" class="form-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="participation_format">Формат участия</label>
-                    <select
-                        id="participation_format"
-                        name="participation_format"
-                        class="form-control @error('participation_format') is-invalid @enderror"
-                        @error('participation_format') aria-describedby="format_error" @enderror
-                        required
-                    >
-                        @foreach($formats as $format)
-                            <option value="{{ $format->value }}" {{ old('participation_format', 'individual') === $format->value ? 'selected' : '' }}>
-                                {{ $format->label() }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('participation_format')
-                        <span id="format_error" class="form-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="team_name">Название команды (если выбран формат «В составе команды»)</label>
-                    <input
-                        id="team_name"
-                        type="text"
-                        name="team_name"
-                        value="{{ old('team_name') }}"
-                        class="form-control @error('team_name') is-invalid @enderror"
-                        @error('team_name') aria-describedby="team_name_error" @enderror
-                    >
-                    @error('team_name')
-                        <span id="team_name_error" class="form-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="direction_id">Предпочитаемое направление деятельности</label>
-                    <select
-                        id="direction_id"
-                        name="direction_id"
-                        class="form-control @error('direction_id') is-invalid @enderror"
-                        @error('direction_id') aria-describedby="direction_error" @enderror
-                        required
-                    >
-                        <option value="">Выберите направление</option>
-                        @foreach($directions as $direction)
-                            <option value="{{ $direction->id }}" {{ (string) old('direction_id') === (string) $direction->id ? 'selected' : '' }}>
-                                {{ $direction->title }}
-                            </option>
-                        @endforeach
-                    </select>
-                    @error('direction_id')
-                        <span id="direction_error" class="form-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <div class="form-group">
-                    <label class="form-label" for="preferred_time">Удобное время участия (необязательно)</label>
-                    <select id="preferred_time" name="preferred_time" class="form-control">
-                        <option value="">Не важно</option>
-                        @foreach($preferredTimes as $time)
-                            <option value="{{ $time->value }}" {{ old('preferred_time') === $time->value ? 'selected' : '' }}>
-                                {{ $time->label() }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label class="checkbox-row">
-                        <input
-                            id="personal_data_agreed"
-                            type="checkbox"
-                            name="personal_data_agreed"
-                            value="1"
-                            {{ old('personal_data_agreed') ? 'checked' : '' }}
-                            required
-                        >
-                        <span>Я согласен на обработку персональных данных</span>
-                    </label>
-                    @error('personal_data_agreed')
-                        <span class="form-error">{{ $message }}</span>
-                    @enderror
-                </div>
-
-                <button type="submit" class="btn btn-primary">Отправить заявку</button>
-            </form>
+        <div class="sr-only" aria-hidden="true">
+            <label for="website">Сайт</label>
+            <input type="text" id="website" name="website" value="" tabindex="-1" autocomplete="off">
         </div>
-    @else
-        <div class="card">
-            <h2>Вы уже участник сообщества EcoCity</h2>
-            <p class="text-muted">
-                Вы уже авторизованы в системе. Вы можете выбрать подходящую команду, создать свою или записаться на ближайшие акции.
-            </p>
-            <div class="hero-actions">
-                <a class="btn btn-primary" href="{{ route('teams.index') }}">Перейти к командам</a>
-                <a class="btn btn-outline" href="{{ route('events.index') }}">Смотреть мероприятия</a>
-            </div>
+
+        <div class="form-group">
+            <label for="full_name" class="form-label">Имя и фамилия</label>
+            <input
+                type="text"
+                id="full_name"
+                name="full_name"
+                value="{{ old('full_name') }}"
+                class="form-control @error('full_name') is-invalid @enderror"
+                required
+            >
+            @error('full_name')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
         </div>
-    @endguest
+
+        <div class="form-group">
+            <label for="email" class="form-label">Электронная почта</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ old('email') }}"
+                class="form-control @error('email') is-invalid @enderror"
+                required
+            >
+            @error('email')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="phone" class="form-label">Телефон</label>
+            <input
+                type="text"
+                id="phone"
+                name="phone"
+                value="{{ old('phone') }}"
+                class="form-control @error('phone') is-invalid @enderror"
+                placeholder="+77011234567"
+                required
+            >
+            @error('phone')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="direction_id" class="form-label">Направление деятельности</label>
+            <select
+                id="direction_id"
+                name="direction_id"
+                class="form-control @error('direction_id') is-invalid @enderror"
+                required
+            >
+                <option value="">Выберите направление</option>
+                @foreach($directions as $direction)
+                    <option value="{{ $direction->id }}" @selected((string) old('direction_id') === (string) $direction->id)>
+                        {{ $direction->title }}
+                    </option>
+                @endforeach
+            </select>
+            @error('direction_id')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="participation_format" class="form-label">Формат участия</label>
+            <select
+                id="participation_format"
+                name="participation_format"
+                class="form-control @error('participation_format') is-invalid @enderror"
+                required
+            >
+                @foreach(\App\Enums\ParticipationFormat::cases() as $format)
+                    <option value="{{ $format->value }}" @selected(old('participation_format', \App\Enums\ParticipationFormat::Individual->value) === $format->value)>
+                        {{ $format->label() }}
+                    </option>
+                @endforeach
+            </select>
+            @error('participation_format')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="team_name" class="form-label">Название команды (если командный формат)</label>
+            <input
+                type="text"
+                id="team_name"
+                name="team_name"
+                value="{{ old('team_name') }}"
+                class="form-control @error('team_name') is-invalid @enderror"
+            >
+            @error('team_name')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label for="preferred_time" class="form-label">Предпочтительное время</label>
+            <select
+                id="preferred_time"
+                name="preferred_time"
+                class="form-control @error('preferred_time') is-invalid @enderror"
+            >
+                <option value="">Не указано</option>
+                @foreach(\App\Enums\PreferredTime::cases() as $timeSlot)
+                    <option value="{{ $timeSlot->value }}" @selected(old('preferred_time') === $timeSlot->value)>
+                        {{ $timeSlot->label() }}
+                    </option>
+                @endforeach
+            </select>
+            @error('preferred_time')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-group">
+            <label class="form-check">
+                <input
+                    type="checkbox"
+                    name="personal_data_agreed"
+                    value="1"
+                    @checked(old('personal_data_agreed'))
+                    required
+                >
+                <span>Я согласен на обработку персональных данных</span>
+            </label>
+            @error('personal_data_agreed')
+                <div class="form-error">{{ $message }}</div>
+            @enderror
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Отправить заявку</button>
+        </div>
+    </form>
+</div>
 @endsection

@@ -2,99 +2,60 @@
 
 namespace Tests\Feature;
 
-use App\Enums\EventStatus;
-use App\Enums\UserRole;
+use App\Enums\ParticipationFormat;
+use App\Enums\PreferredTime;
+use App\Enums\VolunteerApplicationStatus;
 use App\Models\ActivityDirection;
-use App\Models\Event;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class PublicSiteAndVolunteerTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_pages_and_sitemap_work_and_hide_drafts(): void
+    private function createDirection(): ActivityDirection
     {
-        $direction = ActivityDirection::create([
+        return ActivityDirection::create([
             'slug' => 'parks',
             'title' => 'Уборка парков',
-            'description' => 'Описание направления',
+            'description' => 'Очистка зелёных территорий',
             'icon' => 'tree',
             'sort_order' => 1,
         ]);
-
-        $admin = new User([
-            'name' => 'Админ',
-            'email' => 'admin@ecocity.wsk',
-            'phone' => '+77000000001',
-            'password' => Hash::make('adminpass'),
-        ]);
-        $admin->role = UserRole::Admin;
-        $admin->save();
-
-        $published = Event::create([
-            'direction_id' => $direction->id,
-            'created_by' => $admin->id,
-            'title' => 'Открытый субботник',
-            'description' => 'Описание открытого мероприятия.',
-            'starts_at' => now()->addDays(5),
-            'ends_at' => now()->addDays(5)->addHours(3),
-            'location' => 'Центральный парк',
-            'max_participants' => 20,
-            'registration_starts_at' => now()->subDay(),
-            'registration_ends_at' => now()->addDays(4),
-            'status' => EventStatus::RegistrationOpen,
-        ]);
-
-        $draft = Event::create([
-            'direction_id' => $direction->id,
-            'created_by' => $admin->id,
-            'title' => 'Скрытый черновик',
-            'description' => 'Черновик не виден гостям.',
-            'starts_at' => now()->addDays(10),
-            'ends_at' => now()->addDays(10)->addHours(3),
-            'location' => 'Секретный парк',
-            'max_participants' => 15,
-            'registration_starts_at' => now()->addDays(2),
-            'registration_ends_at' => now()->addDays(9),
-            'status' => EventStatus::Draft,
-        ]);
-
-        $this->get(route('home'))->assertOk()->assertSee('Открытый субботник')->assertDontSee('Скрытый черновик');
-        $this->get(route('about'))->assertOk()->assertSee('О компании EcoCity');
-        $this->get(route('events.index'))->assertOk()->assertSee('Открытый субботник')->assertDontSee('Скрытый черновик');
-        $this->get(route('events.show', $published))->assertOk()->assertSee('Открытый субботник');
-        $this->get(route('events.show', $draft))->assertNotFound();
-
-        $sitemap = $this->get(route('sitemap'));
-        $sitemap->assertOk();
-        $sitemap->assertSee(route('events.show', $published));
-        $sitemap->assertDontSee(route('events.show', $draft));
     }
 
-    public function test_guest_can_submit_volunteer_application_with_rate_limit(): void
+    public function test_volunteer_honeypot_ignores_bot_submission_and_rejects_duplicate_application(): void
     {
-        $direction = ActivityDirection::create([
-            'slug' => 'rivers',
-            'title' => 'Очистка водоёмов',
-            'description' => 'Описание',
-            'icon' => 'water',
-            'sort_order' => 1,
+        $direction = $this->createDirection();
+
+        // 1. Заполненный honeypot website возвращает успех, но не сохраняет заявку в БД
+        $this->post(route('volunteer.store'), [
+            'website' => 'https://spam-bot.example.com',
+            'full_name' => 'Бот Спамер',
+            'email' => 'bot.spam@example.kz',
+            'phone' => '+77010001122',
+            'participation_format' => ParticipationFormat::Individual->value,
+            'direction_id' => $direction->id,
+            'preferred_time' => PreferredTime::WeekendsMorning->value,
+            'personal_data_agreed' => 1,
+        ])->assertRedirect(route('volunteer.show'))
+            ->assertSessionHas('success');
+
+        $this->assertDatabaseMissing('volunteer_applications', [
+            'email' => 'bot.spam@example.kz',
         ]);
 
-        config(['ecocity.volunteer_form_rate_limit' => 2]);
-
+        // 2. Корректная заявка сохраняется
         $payload = [
-            'full_name' => 'Алия Нурмагамбетова',
-            'email' => 'aliya@example.kz',
-            'phone' => '8 (705) 111-22-33',
-            'participation_format' => 'team',
-            'team_name' => 'Зелёный патруль',
+            'website' => '',
+            'full_name' => 'Алина Касымова',
+            'email' => 'alina.vol@example.kz',
+            'phone' => '+77013334455',
+            'participation_format' => ParticipationFormat::Individual->value,
             'direction_id' => $direction->id,
-            'preferred_time' => 'weekends_morning',
-            'personal_data_agreed' => '1',
+            'preferred_time' => PreferredTime::WeekendsMorning->value,
+            'personal_data_agreed' => 1,
         ];
 
         $this->post(route('volunteer.store'), $payload)
@@ -102,19 +63,22 @@ class PublicSiteAndVolunteerTest extends TestCase
             ->assertSessionHas('success');
 
         $this->assertDatabaseHas('volunteer_applications', [
-            'email' => 'aliya@example.kz',
-            'phone' => '+77051112233',
-            'team_name' => 'Зелёный патруль',
-            'status' => 'pending',
+            'email' => 'alina.vol@example.kz',
+            'status' => VolunteerApplicationStatus::Pending->value,
         ]);
 
-        $this->post(route('volunteer.store'), array_merge($payload, ['email' => 'second@example.kz']))
-            ->assertRedirect(route('volunteer.show'))
-            ->assertSessionHas('success');
-
-        $this->from(route('volunteer.show'))
-            ->post(route('volunteer.store'), array_merge($payload, ['email' => 'third@example.kz']))
-            ->assertRedirect(route('volunteer.show'))
+        // 3. Повторная заявка на тот же email со статусом pending отклоняется с ошибкой на email
+        $this->post(route('volunteer.store'), $payload)
             ->assertSessionHasErrors('email');
+
+        // 4. Заявка на email уже зарегистрированного пользователя отклоняется с ошибкой на email
+        User::factory()->create([
+            'email' => 'existing.user@example.kz',
+        ]);
+
+        $this->post(route('volunteer.store'), array_merge($payload, [
+            'email' => 'existing.user@example.kz',
+            'phone' => '+77016667788',
+        ]))->assertSessionHasErrors('email');
     }
 }

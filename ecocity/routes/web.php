@@ -63,6 +63,7 @@ Route::middleware('auth')->group(function (): void {
     Route::get('/audit', [AdminAuditController::class, 'index'])->name('audit.index');
     Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/export', [AdminReportController::class, 'export'])->name('reports.export');
+    Route::get('/reports/events/{event}.csv', [AdminReportController::class, 'exportEvent'])->name('reports.events.export');
 
     // Управление мероприятиями (администратор, Модуль D — /events/new строго до /events/{event})
     Route::get('/events/new', [EventManagementController::class, 'create'])->name('events.create');

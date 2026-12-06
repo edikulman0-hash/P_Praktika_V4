@@ -44,6 +44,22 @@ class AdminAndReportsTest extends TestCase
     public function test_non_admin_cannot_access_admin_pages_and_exports(): void
     {
         $user = User::factory()->create();
+        $admin = User::factory()->admin()->create();
+        $direction = $this->createDirection();
+        $event = Event::create([
+            'direction_id' => $direction->id,
+            'created_by' => $admin->id,
+            'title' => 'Тестовое мероприятие',
+            'description' => str_repeat('Описание экологического мероприятия для проверки прав доступа. ', 3),
+            'starts_at' => now()->addDays(2),
+            'ends_at' => now()->addDays(2)->addHours(3),
+            'location' => 'Парк',
+            'max_participants' => 15,
+            'registration_starts_at' => now()->subDay(),
+            'registration_ends_at' => now()->addDay(),
+            'status' => EventStatus::RegistrationOpen,
+            'version' => 1,
+        ]);
 
         $this->actingAs($user)->get(route('users.index'))->assertForbidden();
         $this->actingAs($user)->get(route('users.export'))->assertForbidden();
@@ -51,6 +67,7 @@ class AdminAndReportsTest extends TestCase
         $this->actingAs($user)->get(route('audit.index'))->assertForbidden();
         $this->actingAs($user)->get(route('reports.index'))->assertForbidden();
         $this->actingAs($user)->get(route('reports.export'))->assertForbidden();
+        $this->actingAs($user)->get(route('reports.events.export', $event))->assertForbidden();
     }
 
     public function test_admin_can_block_unblock_and_export_users_csv(): void
@@ -215,13 +232,18 @@ class AdminAndReportsTest extends TestCase
         Mail::assertQueued(SystemEventMail::class, fn (SystemEventMail $mail): bool => $mail->hasTo('oleg.reject@example.kz'));
     }
 
-    public function test_admin_can_view_audit_logs_and_reports_and_export_report_csv(): void
+    public function test_admin_can_view_audit_logs_and_reports_and_export_report_and_event_csv(): void
     {
         $admin = User::factory()->admin()->create();
         $captain = User::factory()->create([
+            'name' => 'Капитан Реки',
+            'email' => 'captain.river@example.kz',
             'password' => Hash::make('password'),
         ]);
-        $member = User::factory()->create();
+        $member = User::factory()->create([
+            'name' => 'Участник Реки',
+            'email' => 'member.river@example.kz',
+        ]);
         $direction = $this->createDirection('rivers', 'Очистка рек');
 
         $team = Team::create([
@@ -301,6 +323,19 @@ class AdminAndReportsTest extends TestCase
             ->get(route('reports.export', ['type' => 'events', 'direction_id' => $direction->id]));
 
         $csvResponse->assertOk();
-        $this->assertStringContainsString('Очистка набережной для отчёта', $csvResponse->streamedContent());
+        $csvContent = $csvResponse->streamedContent();
+        $this->assertStringStartsWith("\xEF\xBB\xBF", $csvContent);
+        $this->assertStringContainsString('Очистка набережной для отчёта', $csvContent);
+
+        $eventCsvResponse = $this->actingAs($admin)
+            ->get(route('reports.events.export', $event));
+
+        $eventCsvResponse->assertOk();
+        $eventCsvContent = $eventCsvResponse->streamedContent();
+        $this->assertStringStartsWith("\xEF\xBB\xBF", $eventCsvContent);
+        $this->assertStringContainsString('Очистка набережной для отчёта', $eventCsvContent);
+        $this->assertStringContainsString('Речной дозор', $eventCsvContent);
+        $this->assertStringContainsString('Капитан Реки', $eventCsvContent);
+        $this->assertStringContainsString('Участник Реки', $eventCsvContent);
     }
 }

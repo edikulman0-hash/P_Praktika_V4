@@ -49,6 +49,7 @@ class StoreVolunteerApplicationRequest extends FormRequest
         $contactRules = $this->commonUserContactRules(null, false);
 
         return [
+            'website' => ['nullable', 'string', 'max:255'],
             'full_name' => [
                 'required',
                 'string',
