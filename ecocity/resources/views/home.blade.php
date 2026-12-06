@@ -17,17 +17,12 @@
                         <a class="btn btn-primary" href="{{ route('volunteer.show') }}">Стать волонтёром</a>
                         <a class="btn btn-outline" href="{{ route('events.index') }}">Смотреть мероприятия</a>
                     @else
-                        @php
-                            $currentUser = auth()->user();
-                            $activeTeam = $currentUser->activeMembership?->team;
-                        @endphp
-
-                        @if(method_exists($currentUser, 'isAdmin') && $currentUser->isAdmin())
+                        @if(auth()->user()->isAdmin())
                             <a class="btn btn-primary" href="{{ route('events.index') }}">Управление мероприятиями</a>
                         @elseif(! $activeTeam)
                             <a class="btn btn-primary" href="{{ route('teams.index') }}">Найти команду</a>
                             <a class="btn btn-outline" href="{{ route('events.index') }}">Смотреть мероприятия</a>
-                        @elseif(!empty($nextTeamEvent))
+                        @elseif(! empty($nextTeamEvent))
                             <a class="btn btn-primary" href="{{ route('events.show', $nextTeamEvent) }}">
                                 Ближайшее мероприятие команды: {{ $nextTeamEvent->title }}
                             </a>
@@ -94,10 +89,6 @@
 
         <div class="grid-2">
             @forelse($upcomingEvents as $event)
-                @php
-                    $occupied = (int) ($event->confirmed_participants_sum ?? 0);
-                    $free = max(0, $event->max_participants - $occupied);
-                @endphp
                 <article class="card">
                     @if($event->image_path)
                         <img src="{{ asset($event->image_path) }}" alt="{{ $event->title }}" class="card-image">
@@ -107,7 +98,7 @@
                     <p class="text-muted">
                         {{ $event->starts_at->timezone('Asia/Almaty')->format('d.m.Y H:i') }} · {{ $event->location }}
                     </p>
-                    <p>Свободно мест: {{ $free }} из {{ $event->max_participants }}</p>
+                    <p>Свободно мест: {{ $event->freeSeatsCount() }} из {{ $event->max_participants }}</p>
                     <a class="btn btn-primary btn-sm" href="{{ route('events.show', $event) }}">Подробнее</a>
                 </article>
             @empty
