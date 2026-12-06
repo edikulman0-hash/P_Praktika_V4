@@ -60,6 +60,7 @@ class AdminAndReportsTest extends TestCase
         $this->actingAs($user)->get(route('audit.index'))->assertForbidden();
         $this->actingAs($user)->get(route('reports.index'))->assertForbidden();
         $this->actingAs($user)->get(route('reports.export'))->assertForbidden();
+        $this->actingAs($user)->get(route('users.export'))->assertForbidden();
     }
 
     public function test_user_can_view_and_mark_notifications_as_read(): void
@@ -249,5 +250,52 @@ class AdminAndReportsTest extends TestCase
         $this->assertStringStartsWith("\xEF\xBB\xBF", $csvContent);
         $this->assertStringContainsString('Итоговый субботник', $csvContent);
         $this->assertStringContainsString(';', $csvContent);
+    }
+
+    public function test_admin_can_export_users_csv_and_approve_team_application_creates_join_request(): void
+    {
+        $admin = $this->createUser('Админ', 'admin2@ecocity.wsk', '+77000000002', UserRole::Admin);
+        $captain = $this->createUser('Капитан Леса', 'cap.forest@ecocity.wsk', '+77010000041');
+        $direction = $this->createDirection();
+
+        $team = Team::create([
+            'name' => 'Лесной дозор',
+            'normalized_name' => 'лесной дозор',
+            'captain_id' => $captain->id,
+        ]);
+        TeamMember::create([
+            'team_id' => $team->id,
+            'user_id' => $captain->id,
+            'is_captain' => true,
+            'joined_at' => now(),
+        ]);
+
+        $csvResponse = $this->actingAs($admin)->get(route('users.export', ['role' => 'user']));
+        $csvResponse->assertOk();
+        $csvContent = $csvResponse->streamedContent();
+        $this->assertStringStartsWith("\xEF\xBB\xBF", $csvContent);
+        $this->assertStringContainsString('Капитан Леса', $csvContent);
+
+        $teamApp = VolunteerApplication::create([
+            'full_name' => 'Данияр Сериков',
+            'email' => 'daniyar.team@example.kz',
+            'phone' => '+77057776655',
+            'participation_format' => ParticipationFormat::Team,
+            'team_name' => 'Лесной дозор',
+            'direction_id' => $direction->id,
+            'personal_data_agreed' => true,
+            'status' => VolunteerApplicationStatus::Pending,
+        ]);
+
+        $this->actingAs($admin)
+            ->post(route('applications.approve', $teamApp))
+            ->assertRedirect(route('applications.index'));
+
+        $createdUser = User::where('email', 'daniyar.team@example.kz')->firstOrFail();
+        $this->assertDatabaseHas('team_join_requests', [
+            'team_id' => $team->id,
+            'user_id' => $createdUser->id,
+            'status' => 'pending',
+        ]);
     }
 }
