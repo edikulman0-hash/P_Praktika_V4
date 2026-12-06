@@ -72,4 +72,18 @@ class AdminUserController extends Controller
             ->route('users.index')
             ->with('success', __('ecocity.messages.user_unblocked', ['name' => $user->name]));
     }
+
+    public function export(Request $request): StreamedResponse
+    {
+        if (! $request->user()?->isAdmin()) {
+            abort(403);
+        }
+
+        return $this->userAdminService->exportCsv(
+            $request->string('q')->toString(),
+            $request->string('role')->toString(),
+            $request->string('status')->toString(),
+            config('ecocity.display_timezone', 'Asia/Almaty')
+        );
+    }
 }

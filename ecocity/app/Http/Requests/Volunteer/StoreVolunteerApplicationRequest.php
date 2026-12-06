@@ -43,7 +43,7 @@ class StoreVolunteerApplicationRequest extends FormRequest
 
         return array_merge(
             [
-                'full_name' => ['required', 'string', 'min:2', 'max:100'],
+                'full_name' => ['required', 'string', 'min:2', 'max:100', 'regex:/^[\p{L}-]+(?:\s+[\p{L}-]+)+$/u'],
             ],
             $contactRules,
             [
