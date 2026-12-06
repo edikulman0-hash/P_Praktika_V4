@@ -1,0 +1,919 @@
+<svg class="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1311.63 2125" width="1311.63" height="2125" id="m1797e9__root" data-diagram-type="er">
+  <style data-mercat-style="universal">.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .t-code{font-family:'Google Sans Mono','Roboto Mono',monospace}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-edge-label .m-pill-bg,.mercat .m-edge-label .m-shape{fill:var(--m-pill-bg);stroke:var(--m-pill-border);stroke-width:1px}.mercat .m-edge-label .m-label{fill:var(--m-text-sec)}.mercat .t-label-strong{font-size:13px;font-weight:700}.mercat .t-edge{font-size:11px;font-weight:400}.mercat .t-code{font-size:11px;font-weight:400}.mercat .t-micro{font-size:8px;font-weight:600}</style>
+  <style data-mercat-style="theme-light">#m1797e9__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-text-sec:#797979;--m-line:#545454;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-hdr:#f4f4f4;--m-pill-bg:#fbfbfb;--m-pill-border:#d7d7d7;--m-key-badge:#e9e9e9}</style>
+  <style data-mercat-style="theme-dark">#m1797e9__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-text-sec:#959595;--m-line:#bfbfbf;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-hdr:#292929;--m-pill-bg:#232323;--m-pill-border:#424242;--m-key-badge:#333333}</style>
+  <style data-mercat-style="type">#m1797e9__root .m-node&gt;.m-shape{stroke-width:1px}#m1797e9__root .m-node .er-header{fill:var(--m-group-hdr);stroke:var(--m-node-stroke);stroke-width:1px}#m1797e9__root .m-node .er-divider{fill:none;stroke:var(--m-node-stroke);stroke-width:1px}#m1797e9__root .m-node .er-attr-type{fill:var(--m-text-sec)}#m1797e9__root .m-node .er-key-badge{fill:var(--m-key-badge);stroke:none}#m1797e9__root .m-node .er-key-badge-text{fill:var(--m-text)}</style>
+  <g class="mercat mercat-er" transform="translate(-35, -96.25)">
+    <defs>
+      <marker id="m1797e9__mk-only-one" refX="13.5" refY="4.8" markerWidth="13.5" markerHeight="9.6" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 4.8 L 13.5 4.8 M 10.5 0.8 L 10.5 8.8 M 7 0.8 L 7 8.8" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linecap="round"/>
+      </marker>
+      <marker id="m1797e9__mk-zero-many" refX="20" refY="5" markerWidth="20" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+        <path d="M 0 5 L 20 5 M 20 0.7 L 13 5 L 20 9.3" class="m-marker" fill="none" stroke="var(--m-line)" stroke-width="1.25" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="8.9" cy="5" r="2.6" class="m-marker" fill="var(--m-bg)" stroke="var(--m-line)" stroke-width="1.25"/>
+      </marker>
+    </defs>
+    <g class="m-node m-node--rect" id="m1797e9__node__users" data-role="vertex">
+      <rect x="50" y="793" width="206.5" height="364" class="m-shape"/>
+      <rect x="50" y="793" width="206.5" height="34" class="m-shape er-header"/>
+      <line x1="50" y1="827" x2="256.5" y2="827" class="er-divider"/>
+      <text x="153.25" y="810" class="m-label t-label-strong" text-anchor="middle">users</text>
+      <g class="m-node m-field" id="m1797e9__field__users__id" data-role="member">
+        <rect x="56" y="831" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="65.56" y="838" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="83.12" y="838" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="248.5" y="838" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__name" data-role="member">
+        <text x="58" y="860" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="248.5" y="860" class="m-label er-attr-name t-code" text-anchor="end">name</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__email" data-role="member">
+        <rect x="56" y="875" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="65.78" y="882" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="83.57" y="882" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="248.5" y="882" class="m-label er-attr-name t-code" text-anchor="end">email</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__phone" data-role="member">
+        <rect x="56" y="897" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="65.78" y="904" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="83.57" y="904" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="248.5" y="904" class="m-label er-attr-name t-code" text-anchor="end">phone</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__role" data-role="member">
+        <text x="58" y="926" class="m-label er-attr-type t-code" text-anchor="start">enum</text>
+        <text x="248.5" y="926" class="m-label er-attr-name t-code" text-anchor="end">role</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__is_5fblocked" data-role="member">
+        <text x="58" y="948" class="m-label er-attr-type t-code" text-anchor="start">boolean</text>
+        <text x="248.5" y="948" class="m-label er-attr-name t-code" text-anchor="end">is_blocked</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__blocked_5freason" data-role="member">
+        <text x="58" y="970" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="248.5" y="970" class="m-label er-attr-name t-code" text-anchor="end">blocked_reason</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__blocked_5fat" data-role="member">
+        <text x="58" y="992" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="248.5" y="992" class="m-label er-attr-name t-code" text-anchor="end">blocked_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__must_5fchange_5fpassword" data-role="member">
+        <text x="58" y="1014" class="m-label er-attr-type t-code" text-anchor="start">boolean</text>
+        <text x="248.5" y="1014" class="m-label er-attr-name t-code" text-anchor="end">must_change_password</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__email_5fverified_5fat" data-role="member">
+        <text x="58" y="1036" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="248.5" y="1036" class="m-label er-attr-name t-code" text-anchor="end">email_verified_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__password" data-role="member">
+        <text x="58" y="1058" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="248.5" y="1058" class="m-label er-attr-name t-code" text-anchor="end">password</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__created_5fat" data-role="member">
+        <text x="58" y="1080" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="248.5" y="1080" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__users__updated_5fat" data-role="member">
+        <text x="58" y="1102" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="248.5" y="1102" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__activity_5fdirections" data-role="vertex">
+      <rect x="76.44" y="1197" width="153.61" height="210" class="m-shape"/>
+      <rect x="76.44" y="1197" width="153.61" height="34" class="m-shape er-header"/>
+      <line x1="76.44" y1="1231" x2="230.05" y2="1231" class="er-divider"/>
+      <text x="153.25" y="1214" class="m-label t-label-strong" text-anchor="middle">activity_directions</text>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__id" data-role="member">
+        <rect x="82.44" y="1235" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="92" y="1242" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="109.56" y="1242" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="222.05" y="1242" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__slug" data-role="member">
+        <rect x="82.44" y="1257" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="92.23" y="1264" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="110.01" y="1264" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="222.05" y="1264" class="m-label er-attr-name t-code" text-anchor="end">slug</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__title" data-role="member">
+        <rect x="82.44" y="1279" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="92.23" y="1286" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="110.01" y="1286" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="222.05" y="1286" class="m-label er-attr-name t-code" text-anchor="end">title</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__description" data-role="member">
+        <text x="84.44" y="1308" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="222.05" y="1308" class="m-label er-attr-name t-code" text-anchor="end">description</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__icon" data-role="member">
+        <text x="84.44" y="1330" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="222.05" y="1330" class="m-label er-attr-name t-code" text-anchor="end">icon</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__sort_5forder" data-role="member">
+        <text x="84.44" y="1352" class="m-label er-attr-type t-code" text-anchor="start">smallint</text>
+        <text x="222.05" y="1352" class="m-label er-attr-name t-code" text-anchor="end">sort_order</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__created_5fat" data-role="member">
+        <text x="84.44" y="1374" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="222.05" y="1374" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__activity_5fdirections__updated_5fat" data-role="member">
+        <text x="84.44" y="1396" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="222.05" y="1396" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__teams" data-role="vertex">
+      <rect x="376.5" y="356.25" width="245.29" height="232" class="m-shape"/>
+      <rect x="376.5" y="356.25" width="245.29" height="34" class="m-shape er-header"/>
+      <line x1="376.5" y1="390.25" x2="621.78" y2="390.25" class="er-divider"/>
+      <text x="499.14" y="373.25" class="m-label t-label-strong" text-anchor="middle">teams</text>
+      <g class="m-node m-field" id="m1797e9__field__teams__id" data-role="member">
+        <rect x="382.5" y="394.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="392.06" y="401.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="409.62" y="401.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="613.78" y="401.25" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__name" data-role="member">
+        <text x="384.5" y="423.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="613.78" y="423.25" class="m-label er-attr-name t-code" text-anchor="end">name</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__normalized_5fname" data-role="member">
+        <text x="384.5" y="445.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="613.78" y="445.25" class="m-label er-attr-name t-code" text-anchor="end">normalized_name</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__active_5fnormalized_5fname" data-role="member">
+        <rect x="382.5" y="460.25" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="392.28" y="467.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="410.07" y="467.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="613.78" y="467.25" class="m-label er-attr-name t-code" text-anchor="end">active_normalized_name</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__description" data-role="member">
+        <text x="384.5" y="489.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="613.78" y="489.25" class="m-label er-attr-name t-code" text-anchor="end">description</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__captain_5fid" data-role="member">
+        <rect x="382.5" y="504.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="391.83" y="511.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="409.17" y="511.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="613.78" y="511.25" class="m-label er-attr-name t-code" text-anchor="end">captain_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__disbanded_5fat" data-role="member">
+        <text x="384.5" y="533.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="613.78" y="533.25" class="m-label er-attr-name t-code" text-anchor="end">disbanded_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__created_5fat" data-role="member">
+        <text x="384.5" y="555.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="613.78" y="555.25" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__teams__updated_5fat" data-role="member">
+        <text x="384.5" y="577.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="613.78" y="577.25" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__audit_5flogs" data-role="vertex">
+      <rect x="415.73" y="678.25" width="166.83" height="254" class="m-shape"/>
+      <rect x="415.73" y="678.25" width="166.83" height="34" class="m-shape er-header"/>
+      <line x1="415.73" y1="712.25" x2="582.56" y2="712.25" class="er-divider"/>
+      <text x="499.14" y="695.25" class="m-label t-label-strong" text-anchor="middle">audit_logs</text>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__id" data-role="member">
+        <rect x="421.73" y="716.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="431.29" y="723.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="448.85" y="723.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="574.56" y="723.25" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__user_5fid" data-role="member">
+        <rect x="421.73" y="738.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="431.06" y="745.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="448.4" y="745.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="574.56" y="745.25" class="m-label er-attr-name t-code" text-anchor="end">user_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__action" data-role="member">
+        <text x="423.73" y="767.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="574.56" y="767.25" class="m-label er-attr-name t-code" text-anchor="end">action</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__auditable_5ftype" data-role="member">
+        <text x="423.73" y="789.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="574.56" y="789.25" class="m-label er-attr-name t-code" text-anchor="end">auditable_type</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__auditable_5fid" data-role="member">
+        <text x="423.73" y="811.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="574.56" y="811.25" class="m-label er-attr-name t-code" text-anchor="end">auditable_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__old_5fvalues" data-role="member">
+        <text x="423.73" y="833.25" class="m-label er-attr-type t-code" text-anchor="start">json</text>
+        <text x="574.56" y="833.25" class="m-label er-attr-name t-code" text-anchor="end">old_values</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__new_5fvalues" data-role="member">
+        <text x="423.73" y="855.25" class="m-label er-attr-type t-code" text-anchor="start">json</text>
+        <text x="574.56" y="855.25" class="m-label er-attr-name t-code" text-anchor="end">new_values</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__ip_5faddress" data-role="member">
+        <text x="423.73" y="877.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="574.56" y="877.25" class="m-label er-attr-name t-code" text-anchor="end">ip_address</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__user_5fagent" data-role="member">
+        <text x="423.73" y="899.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="574.56" y="899.25" class="m-label er-attr-name t-code" text-anchor="end">user_agent</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__audit_5flogs__created_5fat" data-role="member">
+        <text x="423.73" y="921.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="574.56" y="921.25" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__notifications" data-role="vertex">
+      <rect x="410" y="972.25" width="178.28" height="210" class="m-shape"/>
+      <rect x="410" y="972.25" width="178.28" height="34" class="m-shape er-header"/>
+      <line x1="410" y1="1006.25" x2="588.28" y2="1006.25" class="er-divider"/>
+      <text x="499.14" y="989.25" class="m-label t-label-strong" text-anchor="middle">notifications</text>
+      <g class="m-node m-field" id="m1797e9__field__notifications__id" data-role="member">
+        <rect x="416" y="1010.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="425.56" y="1017.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="443.12" y="1017.25" class="m-label er-attr-type t-code" text-anchor="start">uuid</text>
+        <text x="580.28" y="1017.25" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__notifications__type" data-role="member">
+        <text x="418" y="1039.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="580.28" y="1039.25" class="m-label er-attr-name t-code" text-anchor="end">type</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__notifications__notifiable_5ftype" data-role="member">
+        <text x="418" y="1061.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="580.28" y="1061.25" class="m-label er-attr-name t-code" text-anchor="end">notifiable_type</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__notifications__notifiable_5fid" data-role="member">
+        <rect x="416" y="1076.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="425.34" y="1083.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="442.67" y="1083.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="580.28" y="1083.25" class="m-label er-attr-name t-code" text-anchor="end">notifiable_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__notifications__data" data-role="member">
+        <text x="418" y="1105.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="580.28" y="1105.25" class="m-label er-attr-name t-code" text-anchor="end">data</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__notifications__read_5fat" data-role="member">
+        <text x="418" y="1127.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="580.28" y="1127.25" class="m-label er-attr-name t-code" text-anchor="end">read_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__notifications__created_5fat" data-role="member">
+        <text x="418" y="1149.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="580.28" y="1149.25" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__notifications__updated_5fat" data-role="member">
+        <text x="418" y="1171.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="580.28" y="1171.25" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__volunteer_5fapplications" data-role="vertex">
+      <rect x="395.89" y="1372.25" width="206.5" height="386" class="m-shape"/>
+      <rect x="395.89" y="1372.25" width="206.5" height="34" class="m-shape er-header"/>
+      <line x1="395.89" y1="1406.25" x2="602.39" y2="1406.25" class="er-divider"/>
+      <text x="499.14" y="1389.25" class="m-label t-label-strong" text-anchor="middle">volunteer_applications</text>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__id" data-role="member">
+        <rect x="401.89" y="1410.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="411.45" y="1417.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="429.01" y="1417.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="594.39" y="1417.25" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__full_5fname" data-role="member">
+        <text x="403.89" y="1439.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="594.39" y="1439.25" class="m-label er-attr-name t-code" text-anchor="end">full_name</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__email" data-role="member">
+        <text x="403.89" y="1461.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="594.39" y="1461.25" class="m-label er-attr-name t-code" text-anchor="end">email</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__phone" data-role="member">
+        <text x="403.89" y="1483.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="594.39" y="1483.25" class="m-label er-attr-name t-code" text-anchor="end">phone</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__participation_5fformat" data-role="member">
+        <text x="403.89" y="1505.25" class="m-label er-attr-type t-code" text-anchor="start">enum</text>
+        <text x="594.39" y="1505.25" class="m-label er-attr-name t-code" text-anchor="end">participation_format</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__team_5fname" data-role="member">
+        <text x="403.89" y="1527.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="594.39" y="1527.25" class="m-label er-attr-name t-code" text-anchor="end">team_name</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__direction_5fid" data-role="member">
+        <rect x="401.89" y="1542.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="411.23" y="1549.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="428.56" y="1549.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="594.39" y="1549.25" class="m-label er-attr-name t-code" text-anchor="end">direction_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__preferred_5ftime" data-role="member">
+        <text x="403.89" y="1571.25" class="m-label er-attr-type t-code" text-anchor="start">enum</text>
+        <text x="594.39" y="1571.25" class="m-label er-attr-name t-code" text-anchor="end">preferred_time</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__personal_5fdata_5fagreed" data-role="member">
+        <text x="403.89" y="1593.25" class="m-label er-attr-type t-code" text-anchor="start">boolean</text>
+        <text x="594.39" y="1593.25" class="m-label er-attr-name t-code" text-anchor="end">personal_data_agreed</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__status" data-role="member">
+        <text x="403.89" y="1615.25" class="m-label er-attr-type t-code" text-anchor="start">enum</text>
+        <text x="594.39" y="1615.25" class="m-label er-attr-name t-code" text-anchor="end">status</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__reviewed_5fby" data-role="member">
+        <rect x="401.89" y="1630.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="411.23" y="1637.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="428.56" y="1637.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="594.39" y="1637.25" class="m-label er-attr-name t-code" text-anchor="end">reviewed_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__reviewed_5fat" data-role="member">
+        <text x="403.89" y="1659.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="594.39" y="1659.25" class="m-label er-attr-name t-code" text-anchor="end">reviewed_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__reject_5freason" data-role="member">
+        <text x="403.89" y="1681.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="594.39" y="1681.25" class="m-label er-attr-name t-code" text-anchor="end">reject_reason</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__created_5fuser_5fid" data-role="member">
+        <rect x="401.89" y="1696.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="411.23" y="1703.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="428.56" y="1703.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="594.39" y="1703.25" class="m-label er-attr-name t-code" text-anchor="end">created_user_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__created_5fat" data-role="member">
+        <text x="403.89" y="1725.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="594.39" y="1725.25" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__volunteer_5fapplications__updated_5fat" data-role="member">
+        <text x="403.89" y="1747.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="594.39" y="1747.25" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__events" data-role="vertex">
+      <rect x="382.67" y="1798.25" width="232.94" height="408" class="m-shape"/>
+      <rect x="382.67" y="1798.25" width="232.94" height="34" class="m-shape er-header"/>
+      <line x1="382.67" y1="1832.25" x2="615.61" y2="1832.25" class="er-divider"/>
+      <text x="499.14" y="1815.25" class="m-label t-label-strong" text-anchor="middle">events</text>
+      <g class="m-node m-field" id="m1797e9__field__events__id" data-role="member">
+        <rect x="388.67" y="1836.25" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="398.23" y="1843.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="415.79" y="1843.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="607.61" y="1843.25" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__direction_5fid" data-role="member">
+        <rect x="388.67" y="1858.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="398.01" y="1865.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="415.34" y="1865.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="607.61" y="1865.25" class="m-label er-attr-name t-code" text-anchor="end">direction_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__created_5fby" data-role="member">
+        <rect x="388.67" y="1880.25" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="398.01" y="1887.25" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="415.34" y="1887.25" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="607.61" y="1887.25" class="m-label er-attr-name t-code" text-anchor="end">created_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__title" data-role="member">
+        <text x="390.67" y="1909.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="607.61" y="1909.25" class="m-label er-attr-name t-code" text-anchor="end">title</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__description" data-role="member">
+        <text x="390.67" y="1931.25" class="m-label er-attr-type t-code" text-anchor="start">text</text>
+        <text x="607.61" y="1931.25" class="m-label er-attr-name t-code" text-anchor="end">description</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__starts_5fat" data-role="member">
+        <text x="390.67" y="1953.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="607.61" y="1953.25" class="m-label er-attr-name t-code" text-anchor="end">starts_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__ends_5fat" data-role="member">
+        <text x="390.67" y="1975.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="607.61" y="1975.25" class="m-label er-attr-name t-code" text-anchor="end">ends_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__location" data-role="member">
+        <text x="390.67" y="1997.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="607.61" y="1997.25" class="m-label er-attr-name t-code" text-anchor="end">location</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__max_5fparticipants" data-role="member">
+        <text x="390.67" y="2019.25" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="607.61" y="2019.25" class="m-label er-attr-name t-code" text-anchor="end">max_participants</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__registration_5fstarts_5fat" data-role="member">
+        <text x="390.67" y="2041.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="607.61" y="2041.25" class="m-label er-attr-name t-code" text-anchor="end">registration_starts_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__registration_5fends_5fat" data-role="member">
+        <text x="390.67" y="2063.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="607.61" y="2063.25" class="m-label er-attr-name t-code" text-anchor="end">registration_ends_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__status" data-role="member">
+        <text x="390.67" y="2085.25" class="m-label er-attr-type t-code" text-anchor="start">enum</text>
+        <text x="607.61" y="2085.25" class="m-label er-attr-name t-code" text-anchor="end">status</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__image_5fpath" data-role="member">
+        <text x="390.67" y="2107.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="607.61" y="2107.25" class="m-label er-attr-name t-code" text-anchor="end">image_path</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__cancel_5freason" data-role="member">
+        <text x="390.67" y="2129.25" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="607.61" y="2129.25" class="m-label er-attr-name t-code" text-anchor="end">cancel_reason</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__version" data-role="member">
+        <text x="390.67" y="2151.25" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="607.61" y="2151.25" class="m-label er-attr-name t-code" text-anchor="end">version</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__created_5fat" data-role="member">
+        <text x="390.67" y="2173.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="607.61" y="2173.25" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__events__updated_5fat" data-role="member">
+        <text x="390.67" y="2195.25" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="607.61" y="2195.25" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__team_5fjoin_5frequests" data-role="vertex">
+      <rect x="778.59" y="210" width="165.06" height="254" class="m-shape"/>
+      <rect x="778.59" y="210" width="165.06" height="34" class="m-shape er-header"/>
+      <line x1="778.59" y1="244" x2="943.65" y2="244" class="er-divider"/>
+      <text x="861.12" y="227" class="m-label t-label-strong" text-anchor="middle">team_join_requests</text>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__id" data-role="member">
+        <rect x="784.59" y="248" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="794.15" y="255" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="811.71" y="255" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="935.65" y="255" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__team_5fid" data-role="member">
+        <rect x="784.59" y="270" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="793.93" y="277" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="811.26" y="277" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="935.65" y="277" class="m-label er-attr-name t-code" text-anchor="end">team_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__user_5fid" data-role="member">
+        <rect x="784.59" y="292" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="793.93" y="299" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="811.26" y="299" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="935.65" y="299" class="m-label er-attr-name t-code" text-anchor="end">user_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__message" data-role="member">
+        <text x="786.59" y="321" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="935.65" y="321" class="m-label er-attr-name t-code" text-anchor="end">message</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__status" data-role="member">
+        <text x="786.59" y="343" class="m-label er-attr-type t-code" text-anchor="start">enum</text>
+        <text x="935.65" y="343" class="m-label er-attr-name t-code" text-anchor="end">status</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__reviewed_5fby" data-role="member">
+        <rect x="784.59" y="358" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="793.93" y="365" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="811.26" y="365" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="935.65" y="365" class="m-label er-attr-name t-code" text-anchor="end">reviewed_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__reviewed_5fat" data-role="member">
+        <text x="786.59" y="387" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="935.65" y="387" class="m-label er-attr-name t-code" text-anchor="end">reviewed_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__reject_5freason" data-role="member">
+        <text x="786.59" y="409" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="935.65" y="409" class="m-label er-attr-name t-code" text-anchor="end">reject_reason</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__created_5fat" data-role="member">
+        <text x="786.59" y="431" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="935.65" y="431" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fjoin_5frequests__updated_5fat" data-role="member">
+        <text x="786.59" y="453" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="935.65" y="453" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__team_5fmembers" data-role="vertex">
+      <rect x="741.78" y="604" width="238.68" height="276" class="m-shape"/>
+      <rect x="741.78" y="604" width="238.68" height="34" class="m-shape er-header"/>
+      <line x1="741.78" y1="638" x2="980.46" y2="638" class="er-divider"/>
+      <text x="861.12" y="621" class="m-label t-label-strong" text-anchor="middle">team_members</text>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__id" data-role="member">
+        <rect x="747.78" y="642" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.34" y="649" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="774.9" y="649" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="649" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__team_5fid" data-role="member">
+        <rect x="747.78" y="664" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.12" y="671" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="774.46" y="671" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="671" class="m-label er-attr-name t-code" text-anchor="end">team_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__user_5fid" data-role="member">
+        <rect x="747.78" y="686" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.12" y="693" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="774.46" y="693" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="693" class="m-label er-attr-name t-code" text-anchor="end">user_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__is_5fcaptain" data-role="member">
+        <text x="749.78" y="715" class="m-label er-attr-type t-code" text-anchor="start">boolean</text>
+        <text x="972.46" y="715" class="m-label er-attr-name t-code" text-anchor="end">is_captain</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__joined_5fat" data-role="member">
+        <text x="749.78" y="737" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="737" class="m-label er-attr-name t-code" text-anchor="end">joined_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__left_5fat" data-role="member">
+        <text x="749.78" y="759" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="759" class="m-label er-attr-name t-code" text-anchor="end">left_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__leave_5freason" data-role="member">
+        <text x="749.78" y="781" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="972.46" y="781" class="m-label er-attr-name t-code" text-anchor="end">leave_reason</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__active_5fuser_5fid" data-role="member">
+        <rect x="747.78" y="796" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.57" y="803" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="775.35" y="803" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="803" class="m-label er-attr-name t-code" text-anchor="end">active_user_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__active_5fcaptain_5fteam_5fid" data-role="member">
+        <rect x="747.78" y="818" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.57" y="825" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="775.35" y="825" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="825" class="m-label er-attr-name t-code" text-anchor="end">active_captain_team_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__created_5fat" data-role="member">
+        <text x="749.78" y="847" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="847" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5fmembers__updated_5fat" data-role="member">
+        <text x="749.78" y="869" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="869" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__team_5finvitations" data-role="vertex">
+      <rect x="781.9" y="920" width="158.45" height="254" class="m-shape"/>
+      <rect x="781.9" y="920" width="158.45" height="34" class="m-shape er-header"/>
+      <line x1="781.9" y1="954" x2="940.35" y2="954" class="er-divider"/>
+      <text x="861.12" y="937" class="m-label t-label-strong" text-anchor="middle">team_invitations</text>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__id" data-role="member">
+        <rect x="787.9" y="958" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="797.46" y="965" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="815.02" y="965" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="932.35" y="965" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__team_5fid" data-role="member">
+        <rect x="787.9" y="980" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="797.23" y="987" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="814.57" y="987" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="932.35" y="987" class="m-label er-attr-name t-code" text-anchor="end">team_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__created_5fby" data-role="member">
+        <rect x="787.9" y="1002" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="797.23" y="1009" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="814.57" y="1009" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="932.35" y="1009" class="m-label er-attr-name t-code" text-anchor="end">created_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__token_5fhash" data-role="member">
+        <rect x="787.9" y="1024" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="797.68" y="1031" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="815.47" y="1031" class="m-label er-attr-type t-code" text-anchor="start">char</text>
+        <text x="932.35" y="1031" class="m-label er-attr-name t-code" text-anchor="end">token_hash</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__expires_5fat" data-role="member">
+        <text x="789.9" y="1053" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="932.35" y="1053" class="m-label er-attr-name t-code" text-anchor="end">expires_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__max_5fuses" data-role="member">
+        <text x="789.9" y="1075" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="932.35" y="1075" class="m-label er-attr-name t-code" text-anchor="end">max_uses</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__uses_5fcount" data-role="member">
+        <text x="789.9" y="1097" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="932.35" y="1097" class="m-label er-attr-name t-code" text-anchor="end">uses_count</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__revoked_5fat" data-role="member">
+        <text x="789.9" y="1119" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="932.35" y="1119" class="m-label er-attr-name t-code" text-anchor="end">revoked_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__created_5fat" data-role="member">
+        <text x="789.9" y="1141" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="932.35" y="1141" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__team_5finvitations__updated_5fat" data-role="member">
+        <text x="789.9" y="1163" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="932.35" y="1163" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__event_5fstatus_5fhistories" data-role="vertex">
+      <rect x="773.38" y="1214" width="175.49" height="188" class="m-shape"/>
+      <rect x="773.38" y="1214" width="175.49" height="34" class="m-shape er-header"/>
+      <line x1="773.38" y1="1248" x2="948.86" y2="1248" class="er-divider"/>
+      <text x="861.12" y="1231" class="m-label t-label-strong" text-anchor="middle">event_status_histories</text>
+      <g class="m-node m-field" id="m1797e9__field__event_5fstatus_5fhistories__id" data-role="member">
+        <rect x="779.38" y="1252" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="788.94" y="1259" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="806.5" y="1259" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="940.86" y="1259" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fstatus_5fhistories__event_5fid" data-role="member">
+        <rect x="779.38" y="1274" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="788.72" y="1281" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="806.05" y="1281" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="940.86" y="1281" class="m-label er-attr-name t-code" text-anchor="end">event_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fstatus_5fhistories__changed_5fby" data-role="member">
+        <rect x="779.38" y="1296" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="788.72" y="1303" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="806.05" y="1303" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="940.86" y="1303" class="m-label er-attr-name t-code" text-anchor="end">changed_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fstatus_5fhistories__from_5fstatus" data-role="member">
+        <text x="781.38" y="1325" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="940.86" y="1325" class="m-label er-attr-name t-code" text-anchor="end">from_status</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fstatus_5fhistories__to_5fstatus" data-role="member">
+        <text x="781.38" y="1347" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="940.86" y="1347" class="m-label er-attr-name t-code" text-anchor="end">to_status</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fstatus_5fhistories__reason" data-role="member">
+        <text x="781.38" y="1369" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="940.86" y="1369" class="m-label er-attr-name t-code" text-anchor="end">reason</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fstatus_5fhistories__created_5fat" data-role="member">
+        <text x="781.38" y="1391" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="940.86" y="1391" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__event_5fregistrations" data-role="vertex">
+      <rect x="741.78" y="1442" width="238.68" height="342" class="m-shape"/>
+      <rect x="741.78" y="1442" width="238.68" height="34" class="m-shape er-header"/>
+      <line x1="741.78" y1="1476" x2="980.46" y2="1476" class="er-divider"/>
+      <text x="861.12" y="1459" class="m-label t-label-strong" text-anchor="middle">event_registrations</text>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__id" data-role="member">
+        <rect x="747.78" y="1480" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.34" y="1487" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="774.9" y="1487" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="1487" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__event_5fid" data-role="member">
+        <rect x="747.78" y="1502" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.12" y="1509" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="774.46" y="1509" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="1509" class="m-label er-attr-name t-code" text-anchor="end">event_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__team_5fid" data-role="member">
+        <rect x="747.78" y="1524" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.12" y="1531" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="774.46" y="1531" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="1531" class="m-label er-attr-name t-code" text-anchor="end">team_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__registered_5fby" data-role="member">
+        <rect x="747.78" y="1546" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.12" y="1553" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="774.46" y="1553" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="1553" class="m-label er-attr-name t-code" text-anchor="end">registered_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__status" data-role="member">
+        <text x="749.78" y="1575" class="m-label er-attr-type t-code" text-anchor="start">enum</text>
+        <text x="972.46" y="1575" class="m-label er-attr-name t-code" text-anchor="end">status</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__participants_5fcount" data-role="member">
+        <text x="749.78" y="1597" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="972.46" y="1597" class="m-label er-attr-name t-code" text-anchor="end">participants_count</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__waitlist_5fposition" data-role="member">
+        <text x="749.78" y="1619" class="m-label er-attr-type t-code" text-anchor="start">int</text>
+        <text x="972.46" y="1619" class="m-label er-attr-name t-code" text-anchor="end">waitlist_position</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__cancelled_5fby" data-role="member">
+        <rect x="747.78" y="1634" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.12" y="1641" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="774.46" y="1641" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="972.46" y="1641" class="m-label er-attr-name t-code" text-anchor="end">cancelled_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__cancel_5freason" data-role="member">
+        <text x="749.78" y="1663" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="972.46" y="1663" class="m-label er-attr-name t-code" text-anchor="end">cancel_reason</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__confirmed_5fat" data-role="member">
+        <text x="749.78" y="1685" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="1685" class="m-label er-attr-name t-code" text-anchor="end">confirmed_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__cancelled_5fat" data-role="member">
+        <text x="749.78" y="1707" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="1707" class="m-label er-attr-name t-code" text-anchor="end">cancelled_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__active_5fevent_5fteam_5fkey" data-role="member">
+        <rect x="747.78" y="1722" width="19.57" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="757.57" y="1729" class="m-label er-key-badge-text t-micro" text-anchor="middle">UK</text>
+        <text x="775.35" y="1729" class="m-label er-attr-type t-code" text-anchor="start">varchar</text>
+        <text x="972.46" y="1729" class="m-label er-attr-name t-code" text-anchor="end">active_event_team_key</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__created_5fat" data-role="member">
+        <text x="749.78" y="1751" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="1751" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistrations__updated_5fat" data-role="member">
+        <text x="749.78" y="1773" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="972.46" y="1773" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-node--rect" id="m1797e9__node__event_5fregistration_5fmembers" data-role="vertex">
+      <rect x="1100.46" y="870" width="231.17" height="210" class="m-shape"/>
+      <rect x="1100.46" y="870" width="231.17" height="34" class="m-shape er-header"/>
+      <line x1="1100.46" y1="904" x2="1331.63" y2="904" class="er-divider"/>
+      <text x="1216.04" y="887" class="m-label t-label-strong" text-anchor="middle">event_registration_members</text>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__id" data-role="member">
+        <rect x="1106.46" y="908" width="19.12" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1116.02" y="915" class="m-label er-key-badge-text t-micro" text-anchor="middle">PK</text>
+        <text x="1133.58" y="915" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="1323.63" y="915" class="m-label er-attr-name t-code" text-anchor="end">id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__event_5fregistration_5fid" data-role="member">
+        <rect x="1106.46" y="930" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1115.8" y="937" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="1133.13" y="937" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="1323.63" y="937" class="m-label er-attr-name t-code" text-anchor="end">event_registration_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__user_5fid" data-role="member">
+        <rect x="1106.46" y="952" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1115.8" y="959" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="1133.13" y="959" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="1323.63" y="959" class="m-label er-attr-name t-code" text-anchor="end">user_id</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__attended" data-role="member">
+        <text x="1108.46" y="981" class="m-label er-attr-type t-code" text-anchor="start">boolean</text>
+        <text x="1323.63" y="981" class="m-label er-attr-name t-code" text-anchor="end">attended</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__marked_5fby" data-role="member">
+        <rect x="1106.46" y="996" width="18.67" height="14" rx="2" ry="2" class="er-key-badge"/>
+        <text x="1115.8" y="1003" class="m-label er-key-badge-text t-micro" text-anchor="middle">FK</text>
+        <text x="1133.13" y="1003" class="m-label er-attr-type t-code" text-anchor="start">bigint</text>
+        <text x="1323.63" y="1003" class="m-label er-attr-name t-code" text-anchor="end">marked_by</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__marked_5fat" data-role="member">
+        <text x="1108.46" y="1025" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="1323.63" y="1025" class="m-label er-attr-name t-code" text-anchor="end">marked_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__created_5fat" data-role="member">
+        <text x="1108.46" y="1047" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="1323.63" y="1047" class="m-label er-attr-name t-code" text-anchor="end">created_at</text>
+      </g>
+      <g class="m-node m-field" id="m1797e9__field__event_5fregistration_5fmembers__updated_5fat" data-role="member">
+        <text x="1108.46" y="1069" class="m-label er-attr-type t-code" text-anchor="start">timestamp</text>
+        <text x="1323.63" y="1069" class="m-label er-attr-name t-code" text-anchor="end">updated_at</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__teams__0" data-role="connector">
+      <path d="M 256.5 992 L 301.5 992 L 301.5 489.25 L 376.5 489.25" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label" transform="rotate(-90, 295.5, 740.62)">
+        <rect x="264.93" y="729.47" width="61.13" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="295.5" y="740.62" class="m-label t-edge" text-anchor="middle">captain_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__team_5fmembers__0" data-role="connector">
+      <path d="M 256.5 992 L 340.2 992 L 340.2 311.25 L 535.14 311.25 L 535.14 604 L 861.12 604" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="686.04" y="592.85" width="45.59" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="708.83" y="604" class="m-label t-edge" text-anchor="middle">user_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__teams__team_5fmembers__0" data-role="connector">
+      <path d="M 621.78 489.25 L 674.45 489.25 L 674.45 759 L 741.78 759" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label" transform="rotate(-90, 662.69, 634.28)">
+        <rect x="637.98" y="623.13" width="49.42" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="662.69" y="634.28" class="m-label t-edge" text-anchor="middle">team_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__teams__team_5fjoin_5frequests__0" data-role="connector">
+      <path d="M 621.78 489.25 L 740.19 489.25 L 740.19 354 L 778.59 354" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="715.48" y="410.48" width="49.42" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="740.19" y="421.63" class="m-label t-edge" text-anchor="middle">team_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__team_5fjoin_5frequests__0" data-role="connector">
+      <path d="M 256.5 992 L 280.02 992 L 280.02 111.25 L 833.61 111.25 L 833.61 210" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="810.82" y="129.73" width="45.59" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="833.61" y="140.88" class="m-label t-edge" text-anchor="middle">user_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__team_5fjoin_5frequests__1" data-role="connector">
+      <path d="M 256.5 992 L 295.07 992 L 295.07 161.25 L 888.63 161.25 L 888.63 210" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="674.25" y="150.1" width="72.63" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="710.56" y="161.25" class="m-label t-edge" text-anchor="middle">reviewed_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__teams__team_5finvitations__0" data-role="connector">
+      <path d="M 621.78 489.25 L 677.84 489.25 L 677.84 1064 L 781.9 1064" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="653.13" y="765.47" width="49.42" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="677.84" y="776.62" class="m-label t-edge" text-anchor="middle">team_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__team_5finvitations__0" data-role="connector">
+      <path d="M 256.5 992 L 385.34 992 L 385.34 633.25 L 535.14 633.25 L 535.14 920 L 861.12 920" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="685.49" y="908.85" width="65.72" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="718.34" y="920" class="m-label t-edge" text-anchor="middle">created_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__activity_5fdirections__events__0" data-role="connector">
+      <path d="M 230.05 1319 L 272.5 1319 L 272.5 2081.58 L 382.67 2081.58" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="293.35" y="2070.43" width="68.47" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="327.58" y="2081.58" class="m-label t-edge" text-anchor="middle">direction_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__events__0" data-role="connector">
+      <path d="M 256.5 992 L 314.58 992 L 314.58 1956.92 L 382.67 1956.92" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="281.73" y="1586.25" width="65.72" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="314.58" y="1597.4" class="m-label t-edge" text-anchor="middle">created_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__events__event_5fstatus_5fhistories__0" data-role="connector">
+      <path d="M 615.61 2019.25 L 721.58 2019.25 L 721.58 1350.67 L 773.38 1350.67" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="681.76" y="1685.33" width="51.66" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="707.59" y="1696.48" class="m-label t-edge" text-anchor="middle">event_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__event_5fstatus_5fhistories__0" data-role="connector">
+      <path d="M 256.5 992 L 475.62 992 L 475.62 1227.25 L 773.38 1227.25" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="565.38" y="1216.1" width="70.32" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="600.54" y="1227.25" class="m-label t-edge" text-anchor="middle">changed_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__events__event_5fregistrations__0" data-role="connector">
+      <path d="M 615.61 2019.25 L 645.12 2019.25 L 645.12 1681.33 L 741.78 1681.33" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="624.92" y="1839.14" width="51.66" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="650.75" y="1850.29" class="m-label t-edge" text-anchor="middle">event_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__teams__event_5fregistrations__0" data-role="connector">
+      <path d="M 621.78 489.25 L 645.12 489.25 L 645.12 1578.67 L 741.78 1578.67" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="620.41" y="1022.81" width="49.42" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="645.12" y="1033.96" class="m-label t-edge" text-anchor="middle">team_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__event_5fregistrations__0" data-role="connector">
+      <path d="M 256.5 992 L 460.57 992 L 460.57 1277.25 L 535.14 1277.25 L 535.14 1442 L 821.34 1442" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="455.7" y="1229.7" width="78.82" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="495.11" y="1240.85" class="m-label t-edge" text-anchor="middle">registered_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__event_5fregistrations__1" data-role="connector">
+      <path d="M 256.5 992 L 445.53 992 L 445.53 1327.25 L 535.14 1327.25 L 535.14 1442 L 900.9 1442" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="407.98" y="1281.25" width="75.09" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="445.53" y="1292.4" class="m-label t-edge" text-anchor="middle">cancelled_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__event_5fregistrations__event_5fregistration_5fmembers__0" data-role="connector">
+      <path d="M 980.46 1630 L 1016.46 1630 L 1016.46 992 L 1100.46 992" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="962.1" y="1299.85" width="116.72" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1020.46" y="1311" class="m-label t-edge" text-anchor="middle">event_registration_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__event_5fregistration_5fmembers__0" data-role="connector">
+      <path d="M 256.5 992 L 310.11 992 L 310.11 211.25 L 704.13 211.25 L 704.13 509 L 1177.52 509 L 1177.52 870" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="1154.72" y="606.15" width="45.59" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1177.52" y="617.3" class="m-label t-edge" text-anchor="middle">user_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__event_5fregistration_5fmembers__1" data-role="connector">
+      <path d="M 256.5 992 L 325.16 992 L 325.16 261.25 L 688.13 261.25 L 688.13 559 L 1254.57 559 L 1254.57 870" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="1222.21" y="765.55" width="64.72" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="1254.57" y="776.7" class="m-label t-edge" text-anchor="middle">marked_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__activity_5fdirections__volunteer_5fapplications__0" data-role="connector">
+      <path d="M 230.05 1319 L 272.5 1319 L 272.5 1670.25 L 395.89 1670.25" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="319.23" y="1659.1" width="68.47" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="353.46" y="1670.25" class="m-label t-edge" text-anchor="middle">direction_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__volunteer_5fapplications__0" data-role="connector">
+      <path d="M 256.5 992 L 351.19 992 L 351.19 1494.25 L 395.89 1494.25" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="349.9" y="1192.65" width="72.63" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="386.21" y="1203.8" class="m-label t-edge" text-anchor="middle">reviewed_by</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__volunteer_5fapplications__1" data-role="connector">
+      <path d="M 256.5 992 L 341.19 992 L 341.19 1582.25 L 395.89 1582.25" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label" transform="rotate(-90, 336.04, 1405.18)">
+        <rect x="290.54" y="1394.03" width="91.01" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="336.04" y="1405.18" class="m-label t-edge" text-anchor="middle">created_user_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__notifications__0" data-role="connector">
+      <path d="M 256.5 992 L 410 992" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label">
+        <rect x="263.27" y="995" width="71.31" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="298.93" y="1006.15" class="m-label t-edge" text-anchor="middle">notifiable_id</text>
+      </g>
+    </g>
+    <g class="m-node m-edge" id="m1797e9__edge__users__audit_5flogs__0" data-role="connector">
+      <path d="M 256.5 992 L 371.11 992 L 371.11 822.25 L 415.73 822.25" class="m-path" marker-start="url(#m1797e9__mk-only-one)" marker-end="url(#m1797e9__mk-zero-many)"/>
+      <g class="m-edge-label" transform="rotate(-90, 371.11, 907.12)">
+        <rect x="348.32" y="895.97" width="45.59" height="22.3" rx="2" ry="2" class="m-pill-bg"/>
+        <text x="371.11" y="907.12" class="m-label t-edge" text-anchor="middle">user_id</text>
+      </g>
+    </g>
+  </g>
+</svg>
