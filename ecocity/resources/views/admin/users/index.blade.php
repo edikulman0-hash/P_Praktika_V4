@@ -8,6 +8,10 @@
             <h1>Пользователи системы</h1>
             <p class="text-muted mb-0">Поиск учётных записей, блокировка и восстановление доступа.</p>
         </div>
+        <div>
+            <a href="{{ route('users.export', request()->query()) }}" class="btn btn-outline btn-sm">Экспорт CSV</a>
+        </div>
+    </div>
     </div>
 
     @error('user')

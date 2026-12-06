@@ -54,6 +54,7 @@ Route::middleware('auth')->group(function (): void {
 
     // Администрирование и отчётность (Модуль F)
     Route::get('/users', [AdminUserController::class, 'index'])->name('users.index');
+    Route::get('/users/export.csv', [AdminUserController::class, 'export'])->name('users.export');
     Route::post('/users/{user}/block', [AdminUserController::class, 'block'])->name('users.block');
     Route::post('/users/{user}/unblock', [AdminUserController::class, 'unblock'])->name('users.unblock');
     Route::get('/applications', [AdminVolunteerApplicationController::class, 'index'])->name('applications.index');
