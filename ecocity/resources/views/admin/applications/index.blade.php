@@ -74,7 +74,7 @@
                                     <div class="form-hint">Команда: {{ $app->team_name }}</div>
                                 @endif
                                 @if($app->preferred_time)
-                                    <div class="form-hint">Удобное время: {{ $app->preferred_time }}</div>
+                                    <div class="form-hint">Удобное время: {{ $app->preferred_time->label() }}</div>
                                 @endif
                             </td>
                             <td>
