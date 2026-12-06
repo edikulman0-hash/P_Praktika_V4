@@ -3,40 +3,45 @@
 @section('title', 'Личный профиль — EcoCity')
 
 @section('content')
-    <div class="grid-2 mb-3">
-        <div class="card">
+    <div class="section-header">
+        <div>
             <h1>Личный профиль</h1>
-            <p class="text-muted">
+            <p class="text-muted mb-0">
                 Роль: {{ $user->role->label() }} ·
                 Дата регистрации: {{ $user->created_at->timezone('Asia/Almaty')->format('d.m.Y H:i') }}
             </p>
+        </div>
+    </div>
 
+    <div class="grid-2 mb-3">
+        <div class="card">
+            <h2>Контактные данные</h2>
             <form method="POST" action="{{ route('profile.update') }}">
                 @csrf
                 @method('PUT')
 
                 <div class="form-group">
                     <label class="form-label" for="name">Имя</label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $user->name) }}" class="form-control @error('name') is-invalid @enderror" required>
+                    <input id="name" type="text" name="name" value="{{ old('name', $user->name) }}" required class="form-control">
                     @error('name')
-                        <span class="form-error">{{ $message }}</span>
+                        <div class="form-error">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label" for="email">Электронная почта</label>
-                    <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" class="form-control @error('email') is-invalid @enderror" required>
+                    <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" required class="form-control">
                     @error('email')
-                        <span class="form-error">{{ $message }}</span>
+                        <div class="form-error">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label" for="phone">Телефон</label>
-                    <input id="phone" type="text" name="phone" value="{{ old('phone', $user->phone) }}" class="form-control @error('phone') is-invalid @enderror" required>
-                    <span class="form-hint">Сохранённый формат: {{ $user->formattedPhone() }}</span>
+                    <input id="phone" type="text" name="phone" value="{{ old('phone', $user->phone) }}" required class="form-control">
+                    <div class="form-hint">Сохранённый формат: {{ $user->formattedPhone() }}</div>
                     @error('phone')
-                        <span class="form-error">{{ $message }}</span>
+                        <div class="form-error">{{ $message }}</div>
                     @enderror
                 </div>
 
@@ -52,10 +57,9 @@
             <p>
                 Текущая команда:
                 @if($user->activeMembership && $user->activeMembership->team)
-                    <strong>{{ $user->activeMembership->team->name }}</strong>
-                    <span class="badge badge-muted">{{ $user->activeMembership->is_captain ? 'Капитан' : 'Участник' }}</span>
+                    <a href="{{ route('teams.show', $user->activeMembership->team) }}">{{ $user->activeMembership->team->name }}</a>
                 @else
-                    <span class="text-muted">Вы не состоите в команде</span>
+                    <span class="text-muted">не состоит в команде</span>
                 @endif
             </p>
             <p class="mb-0">
@@ -74,7 +78,7 @@
                     <thead>
                         <tr>
                             <th>Команда</th>
-                            <th>Статус</th>
+                            <th>Роль</th>
                             <th>Вступление</th>
                             <th>Выход</th>
                         </tr>
@@ -82,9 +86,15 @@
                     <tbody>
                         @foreach($user->memberships as $membership)
                             <tr>
-                                <td>{{ $membership->team?->name ?? '—' }}</td>
+                                <td>
+                                    @if($membership->team)
+                                        <a href="{{ route('teams.show', $membership->team) }}">{{ $membership->team->name }}</a>
+                                    @else
+                                        —
+                                    @endif
+                                </td>
                                 <td>{{ $membership->is_captain ? 'Капитан' : 'Участник' }}</td>
-                                <td>{{ $membership->joined_at?->timezone('Asia/Almaty')->format('d.m.Y H:i') }}</td>
+                                <td>{{ $membership->joined_at?->timezone('Asia/Almaty')->format('d.m.Y H:i') ?? '—' }}</td>
                                 <td>
                                     @if($membership->left_at)
                                         {{ $membership->left_at->timezone('Asia/Almaty')->format('d.m.Y H:i') }}
@@ -92,7 +102,7 @@
                                             <div class="form-hint">{{ $membership->leave_reason }}</div>
                                         @endif
                                     @else
-                                        <span class="text-muted">Активен</span>
+                                        <span class="badge">Активен</span>
                                     @endif
                                 </td>
                             </tr>
@@ -121,21 +131,19 @@
                     </thead>
                     <tbody>
                         @foreach($user->registrationMemberships as $regMember)
-                            @php
-                                $reg = $regMember->registration;
-                                $event = $reg?->event;
-                            @endphp
-                            @if($event)
+                            @if($regMember->registration?->event)
                                 <tr>
-                                    <td>{{ $event->title }}</td>
-                                    <td>{{ $event->starts_at->timezone('Asia/Almaty')->format('d.m.Y H:i') }}</td>
-                                    <td>{{ $reg->team?->name ?? '—' }}</td>
-                                    <td>{{ $reg->status->label() }}</td>
+                                    <td>
+                                        <a href="{{ route('events.show', $regMember->registration->event) }}">{{ $regMember->registration->event->title }}</a>
+                                    </td>
+                                    <td>{{ $regMember->registration->event->starts_at->timezone('Asia/Almaty')->format('d.m.Y H:i') }}</td>
+                                    <td>{{ $regMember->registration->team?->name ?? '—' }}</td>
+                                    <td>{{ $regMember->registration->status->label() }}</td>
                                     <td>
                                         @if($regMember->attended === true)
-                                            <span class="badge">Посетил</span>
+                                            <span class="badge">Присутствовал</span>
                                         @elseif($regMember->attended === false)
-                                            <span class="badge badge-muted">Не был</span>
+                                            <span class="badge badge-muted">Отсутствовал</span>
                                         @else
                                             <span class="text-muted">—</span>
                                         @endif

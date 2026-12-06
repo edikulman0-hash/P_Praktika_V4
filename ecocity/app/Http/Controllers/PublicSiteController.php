@@ -39,15 +39,17 @@ class PublicSiteController extends Controller
             $upcomingEvents = $openEvents->concat($closedFutureEvents);
         }
 
+        $activeTeam = null;
         $nextTeamEvent = null;
         $user = $request->user();
+
         if ($user && ! $user->isAdmin()) {
-            $team = $user->activeMembership?->team;
-            if ($team) {
+            $activeTeam = $user->activeMembership?->team;
+            if ($activeTeam) {
                 $nextTeamEvent = Event::whereIn('status', [EventStatus::RegistrationOpen, EventStatus::RegistrationClosed])
                     ->where('starts_at', '>', now())
                     ->whereHas('registrations', fn ($q) => $q
-                        ->where('team_id', $team->id)
+                        ->where('team_id', $activeTeam->id)
                         ->whereIn('status', [RegistrationStatus::Confirmed, RegistrationStatus::Waitlisted]))
                     ->orderBy('starts_at')
                     ->first();
@@ -58,6 +60,7 @@ class PublicSiteController extends Controller
             'directions' => ActivityDirection::orderBy('sort_order')->get(),
             'upcomingEvents' => $upcomingEvents,
             'stats' => $this->statsService->getStats(),
+            'activeTeam' => $activeTeam,
             'nextTeamEvent' => $nextTeamEvent,
         ]);
     }

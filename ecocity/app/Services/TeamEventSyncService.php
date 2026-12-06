@@ -147,6 +147,7 @@ class TeamEventSyncService
     public function cancelTeamRegistrations(int $teamId, int $actorId, string $reason, array &$notifications): void
     {
         $now = now();
+
         $activeRegs = EventRegistration::with('event')
             ->where('team_id', $teamId)
             ->whereIn('status', [RegistrationStatus::Confirmed->value, RegistrationStatus::Waitlisted->value])
@@ -157,7 +158,6 @@ class TeamEventSyncService
             if ($reg->event && in_array($reg->event->status, [EventStatus::RegistrationOpen, EventStatus::RegistrationClosed], true)) {
                 $wasConfirmed = $reg->status === RegistrationStatus::Confirmed;
                 $eventId = $reg->event_id;
-
                 $reg->update([
                     'status' => RegistrationStatus::CancelledByTeam->value,
                     'waitlist_position' => null,
@@ -186,6 +186,8 @@ class TeamEventSyncService
             return;
         }
 
+        $minTeamSize = (int) config('ecocity.min_team_size', 2);
+
         $waitlisted = EventRegistration::with('team.activeMembers.user')
             ->where('event_id', $event->id)
             ->where('status', RegistrationStatus::Waitlisted->value)
@@ -198,23 +200,48 @@ class TeamEventSyncService
             ->sum('participants_count');
 
         foreach ($waitlisted as $candidate) {
-            if ($occupied + $candidate->participants_count <= $event->max_participants) {
-                $candidate->update([
-                    'status' => RegistrationStatus::Confirmed->value,
-                    'waitlist_position' => null,
-                    'confirmed_at' => now(),
-                ]);
-                $occupied += $candidate->participants_count;
+            $team = $candidate->team;
+            if (! $team || $team->isDisbanded()) {
+                continue;
+            }
 
-                foreach ($candidate->team?->activeMembers ?? [] as $member) {
-                    if ($member->user) {
-                        $notifications[] = [
-                            $member->user,
-                            'Регистрация команды подтверждена из листа ожидания',
-                            "Команда «{$candidate->team->name}» переведена из листа ожидания в основной состав мероприятия «{$event->title}»!",
-                            '/events/'.$event->id,
-                        ];
-                    }
+            if ($candidate->participants_count < $minTeamSize) {
+                continue;
+            }
+
+            if ($occupied + $candidate->participants_count > $event->max_participants) {
+                continue;
+            }
+
+            $hasOverlap = EventRegistration::where('team_id', $team->id)
+                ->where('event_id', '!=', $event->id)
+                ->where('status', RegistrationStatus::Confirmed->value)
+                ->whereHas('event', function ($q) use ($event): void {
+                    $q->whereNotIn('status', [EventStatus::Cancelled->value])
+                        ->where('starts_at', '<', $event->ends_at)
+                        ->where('ends_at', '>', $event->starts_at);
+                })
+                ->exists();
+
+            if ($hasOverlap) {
+                continue;
+            }
+
+            $candidate->update([
+                'status' => RegistrationStatus::Confirmed->value,
+                'waitlist_position' => null,
+                'confirmed_at' => now(),
+            ]);
+            $occupied += $candidate->participants_count;
+
+            foreach ($team->activeMembers as $member) {
+                if ($member->user) {
+                    $notifications[] = [
+                        $member->user,
+                        'Регистрация команды подтверждена из листа ожидания',
+                        "Команда «{$team->name}» переведена из листа ожидания в основной состав мероприятия «{$event->title}»!",
+                        '/events/'.$event->id,
+                    ];
                 }
             }
         }

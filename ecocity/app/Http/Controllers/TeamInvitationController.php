@@ -17,7 +17,6 @@ class TeamInvitationController extends Controller
     public function store(Request $request, Team $team): RedirectResponse
     {
         Gate::authorize('manageInvitations', $team);
-
         $result = $this->invitationService->createInvitation($request->user(), $team, $request);
         $inviteUrl = route('invites.show', ['token' => $result['plain_token']]);
 
@@ -30,7 +29,6 @@ class TeamInvitationController extends Controller
     public function revoke(Request $request, TeamInvitation $invitation): RedirectResponse
     {
         Gate::authorize('manageInvitations', $invitation->team);
-
         $this->invitationService->revokeInvitation($request->user(), $invitation, $request);
 
         return redirect()
@@ -40,7 +38,8 @@ class TeamInvitationController extends Controller
 
     public function show(Request $request, string $token): View
     {
-        if ($request->user()?->isAdmin()) {
+        $user = $request->user();
+        if ($user?->isAdmin()) {
             abort(403);
         }
 
@@ -49,7 +48,7 @@ class TeamInvitationController extends Controller
             abort(404, __('ecocity.messages.invite_invalid'));
         }
 
-        if (! $request->user()) {
+        if (! $user) {
             $request->session()->put('url.intended', route('invites.show', ['token' => $token]));
         }
 
@@ -57,6 +56,7 @@ class TeamInvitationController extends Controller
             'invitation' => $invitation,
             'team' => $invitation->team,
             'token' => $token,
+            'activeMembership' => $user?->activeMembership()->with('team')->first(),
             'maxTeamSize' => (int) config('ecocity.max_team_size', 10),
         ]);
     }
