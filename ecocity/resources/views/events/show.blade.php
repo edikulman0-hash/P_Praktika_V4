@@ -68,6 +68,10 @@
     <h2>Описание мероприятия</h2>
     <p class="event-description">{!! nl2br(e($event->description)) !!}</p>
 
+    @error('registration')
+        <div class="alert alert-danger mt-2">{{ $message }}</div>
+    @enderror
+
     {{-- Блок действий для гостей / участников / капитанов --}}
     @guest
         <div class="alert alert-info mt-2">
@@ -79,7 +83,7 @@
                 <div class="alert alert-info mt-2">
                     Регистрация начнётся {{ $event->registration_starts_at->timezone($timezone)->format('d.m.Y H:i') }}.
                 </div>
-            @elseif (! $userTeamMembership)
+            @elseif (! $userTeamMembership || ! $userTeamMembership->team)
                 <div class="alert alert-info mt-2">
                     Участие в мероприятиях доступно только в составе команды. Вы можете найти команду или создать свою.
                 </div>
@@ -98,15 +102,57 @@
                     </div>
                 @endif
             @else
-                @if ($teamActiveRegistration)
-                    <div class="alert alert-info mt-2">
-                        Статус вашей команды «{{ $userTeamMembership->team->name }}»:
-                        {{ $teamActiveRegistration->status->label() }}
-                        @if ($teamActiveRegistration->status === \App\Enums\RegistrationStatus::Waitlisted && $teamActiveRegistration->waitlist_position)
-                            (позиция в очереди: {{ $teamActiveRegistration->waitlist_position }})
+                <div class="card mt-2">
+                    <h3>Участие вашей команды «{{ $userTeamMembership->team->name }}»</h3>
+
+                    @if ($teamActiveRegistration)
+                        <p>
+                            Статус заявки: <strong>{{ $teamActiveRegistration->status->label() }}</strong>
+                            @if ($teamActiveRegistration->status === \App\Enums\RegistrationStatus::Waitlisted && $teamActiveRegistration->waitlist_position)
+                                (позиция в очереди: #{{ $teamActiveRegistration->waitlist_position }})
+                            @endif
+                            · Участников в заявке: {{ $teamActiveRegistration->participants_count }}.
+                        </p>
+
+                        @if ($isRegistrationWindowActive)
+                            <form method="POST" action="{{ route('registrations.cancel', $teamActiveRegistration) }}" data-confirm="Отменить заявку команды на участие в мероприятии?">
+                                @csrf
+                                <div class="form-group">
+                                    <label class="form-label" for="cancel_reason">Причина отмены (необязательно)</label>
+                                    <input id="cancel_reason" name="reason" type="text" class="form-control" maxlength="255" value="{{ old('reason') }}">
+                                </div>
+                                <button type="submit" class="btn btn-danger">
+                                    {{ $teamActiveRegistration->status === \App\Enums\RegistrationStatus::Waitlisted ? 'Выйти из листа ожидания' : 'Отменить регистрацию команды' }}
+                                </button>
+                            </form>
                         @endif
-                    </div>
-                @endif
+                    @elseif ($isRegistrationWindowActive)
+                        @if ($teamActiveMembersCount < $minTeamSize)
+                            <div class="alert alert-warning">
+                                Для регистрации на мероприятие в команде должно быть не менее {{ $minTeamSize }} участников (сейчас: {{ $teamActiveMembersCount }}).
+                            </div>
+                        @elseif ($errors->has('waitlist_required') || $event->waitlisted_registrations_count > 0 || $event->freeSeatsCount() < $teamActiveMembersCount)
+                            <div class="alert alert-warning mb-1">
+                                {{ $errors->first('waitlist_required') ?: "Недостаточно свободных мест: требуется {$teamActiveMembersCount}, доступно {$event->freeSeatsCount()}. Вы можете встать в лист ожидания." }}
+                            </div>
+                            <form method="POST" action="{{ route('events.registrations.store', $event) }}">
+                                @csrf
+                                <input type="hidden" name="confirm_waitlist" value="1">
+                                <button type="submit" class="btn btn-secondary">
+                                    Встать в лист ожидания ({{ $teamActiveMembersCount }} чел.)
+                                </button>
+                            </form>
+                        @else
+                            <p class="text-muted">Будут зарегистрированы все текущие участники команды ({{ $teamActiveMembersCount }} чел.).</p>
+                            <form method="POST" action="{{ route('events.registrations.store', $event) }}">
+                                @csrf
+                                <button type="submit" class="btn btn-primary">Зарегистрировать команду</button>
+                            </form>
+                        @endif
+                    @else
+                        <p class="text-muted">Регистрация команд на это мероприятие в данный момент закрыта.</p>
+                    @endif
+                </div>
             @endif
         @endif
     @endguest
