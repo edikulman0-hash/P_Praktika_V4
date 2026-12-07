@@ -13,7 +13,7 @@
     </div>
 </div>
 
-<div class="card">
+<div class="card mb-2">
     <form method="GET" action="{{ route('users.index') }}" class="filter-bar">
         <div class="form-group">
             <label for="search" class="form-label">Поиск</label>
@@ -97,12 +97,12 @@
                         <td>
                             @if($userItem->id !== auth()->id())
                                 @if($userItem->is_blocked)
-                                    <form method="POST" action="{{ route('users.unblock', $userItem) }}">
+                                    <form method="POST" action="{{ route('users.unblock', $userItem) }}" class="inline-action-form">
                                         @csrf
                                         <button type="submit" class="btn btn-outline btn-sm">Разблокировать</button>
                                     </form>
                                 @else
-                                    <form method="POST" action="{{ route('users.block', $userItem) }}">
+                                    <form method="POST" action="{{ route('users.block', $userItem) }}" class="inline-action-form">
                                         @csrf
                                         <input
                                             type="text"

@@ -26,14 +26,19 @@
             <label for="nav-toggle" class="nav-toggle-label">Меню</label>
 
             <nav class="main-nav" aria-label="Основная навигация">
-                <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}">Главная</a>
-                <a href="{{ route('events.index') }}" class="nav-link {{ request()->routeIs('events.*') ? 'is-active' : '' }}">Мероприятия</a>
-                <a href="{{ route('volunteer.show') }}" class="nav-link {{ request()->routeIs('volunteer.*') ? 'is-active' : '' }}">Стать волонтёром</a>
-                <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'is-active' : '' }}">О проекте</a>
+                <a href="{{ route('home') }}" class="nav-link {{ request()->routeIs('home') ? 'is-active' : '' }}" @if(request()->routeIs('home')) aria-current="page" @endif>Главная</a>
+                <a href="{{ route('events.index') }}" class="nav-link {{ request()->routeIs('events.*') ? 'is-active' : '' }}" @if(request()->routeIs('events.*')) aria-current="page" @endif>Мероприятия</a>
+                <a href="{{ route('volunteer.show') }}" class="nav-link {{ request()->routeIs('volunteer.*') ? 'is-active' : '' }}" @if(request()->routeIs('volunteer.*')) aria-current="page" @endif>Стать волонтёром</a>
+                <a href="{{ route('about') }}" class="nav-link {{ request()->routeIs('about') ? 'is-active' : '' }}" @if(request()->routeIs('about')) aria-current="page" @endif>О проекте</a>
 
                 @auth
-                    <a href="{{ route('teams.index') }}" class="nav-link {{ request()->routeIs('teams.*', 'invites.*') ? 'is-active' : '' }}">Команды</a>
-                    <a href="{{ route('notifications.index') }}" class="nav-link {{ request()->routeIs('notifications.*') ? 'is-active' : '' }}">
+                    @if($userActiveTeam)
+                        <a href="{{ route('teams.show', $userActiveTeam) }}" class="nav-link {{ request()->routeIs('teams.show') && request()->route('team')?->id === $userActiveTeam->id ? 'is-active' : '' }}" @if(request()->routeIs('teams.show') && request()->route('team')?->id === $userActiveTeam->id) aria-current="page" @endif>Моя команда</a>
+                    @endif
+
+                    <a href="{{ route('teams.index') }}" class="nav-link {{ request()->routeIs('teams.*', 'invites.*') && ! (request()->routeIs('teams.show') && $userActiveTeam && request()->route('team')?->id === $userActiveTeam->id) ? 'is-active' : '' }}" @if(request()->routeIs('teams.*', 'invites.*') && ! (request()->routeIs('teams.show') && $userActiveTeam && request()->route('team')?->id === $userActiveTeam->id)) aria-current="page" @endif>Команды</a>
+
+                    <a href="{{ route('notifications.index') }}" class="nav-link {{ request()->routeIs('notifications.*') ? 'is-active' : '' }}" @if(request()->routeIs('notifications.*')) aria-current="page" @endif>
                         Уведомления
                         @if($unreadNotificationsCount > 0)
                             <span class="badge">{{ $unreadNotificationsCount }}</span>
@@ -41,10 +46,15 @@
                     </a>
 
                     @if($currentUser->isAdmin())
-                        <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'is-active' : '' }}">Пользователи</a>
-                        <a href="{{ route('applications.index') }}" class="nav-link {{ request()->routeIs('applications.*') ? 'is-active' : '' }}">Заявки</a>
-                        <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'is-active' : '' }}">Отчёты</a>
-                        <a href="{{ route('audit.index') }}" class="nav-link {{ request()->routeIs('audit.*') ? 'is-active' : '' }}">Аудит</a>
+                        <a href="{{ route('users.index') }}" class="nav-link {{ request()->routeIs('users.*') ? 'is-active' : '' }}" @if(request()->routeIs('users.*')) aria-current="page" @endif>Пользователи</a>
+                        <a href="{{ route('applications.index') }}" class="nav-link {{ request()->routeIs('applications.*') ? 'is-active' : '' }}" @if(request()->routeIs('applications.*')) aria-current="page" @endif>
+                            Заявки
+                            @if($pendingApplicationsCount > 0)
+                                <span class="badge">{{ $pendingApplicationsCount }}</span>
+                            @endif
+                        </a>
+                        <a href="{{ route('reports.index') }}" class="nav-link {{ request()->routeIs('reports.*') ? 'is-active' : '' }}" @if(request()->routeIs('reports.*')) aria-current="page" @endif>Отчёты</a>
+                        <a href="{{ route('audit.index') }}" class="nav-link {{ request()->routeIs('audit.*') ? 'is-active' : '' }}" @if(request()->routeIs('audit.*')) aria-current="page" @endif>Аудит</a>
                     @endif
                 @endauth
             </nav>
@@ -82,7 +92,21 @@
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <span>© {{ date('Y') }} EcoCity — Платформа экологических волонтёрских инициатив</span>
+            <div>
+                <span>© {{ date('Y') }} EcoCity — Платформа экологических волонтёрских инициатив</span>
+                <div class="footer-contacts mt-1">
+                    <span>г. Астана, пр. Мангилик Ел, 55/18</span>
+                    <span>Тел.: <a href="tel:+77172550120">+7 (7172) 55-01-20</a></span>
+                    <span>Email: <a href="mailto:info@ecocity.wsk">info@ecocity.wsk</a></span>
+                </div>
+            </div>
+
+            <div class="footer-socials">
+                <a href="https://t.me/ecocity_wsk" target="_blank" rel="noopener noreferrer">Telegram</a>
+                <a href="https://instagram.com/ecocity_wsk" target="_blank" rel="noopener noreferrer">Instagram</a>
+                <a href="https://vk.com/ecocity_wsk" target="_blank" rel="noopener noreferrer">ВКонтакте</a>
+            </div>
+
             <nav class="footer-links" aria-label="Навигация в подвале">
                 <a href="{{ route('about') }}">О компании</a>
                 <a href="{{ route('events.index') }}">Мероприятия</a>

@@ -27,10 +27,11 @@
                 name="full_name"
                 value="{{ old('full_name') }}"
                 class="form-control @error('full_name') is-invalid @enderror"
+                @error('full_name') aria-describedby="full_name_error" @enderror
                 required
             >
             @error('full_name')
-                <div class="form-error">{{ $message }}</div>
+                <div id="full_name_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
@@ -42,10 +43,11 @@
                 name="email"
                 value="{{ old('email') }}"
                 class="form-control @error('email') is-invalid @enderror"
+                @error('email') aria-describedby="email_error" @enderror
                 required
             >
             @error('email')
-                <div class="form-error">{{ $message }}</div>
+                <div id="email_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
@@ -57,11 +59,12 @@
                 name="phone"
                 value="{{ old('phone') }}"
                 class="form-control @error('phone') is-invalid @enderror"
+                @error('phone') aria-describedby="phone_error" @enderror
                 placeholder="+77011234567"
                 required
             >
             @error('phone')
-                <div class="form-error">{{ $message }}</div>
+                <div id="phone_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
@@ -71,6 +74,7 @@
                 id="direction_id"
                 name="direction_id"
                 class="form-control @error('direction_id') is-invalid @enderror"
+                @error('direction_id') aria-describedby="direction_id_error" @enderror
                 required
             >
                 <option value="">Выберите направление</option>
@@ -81,7 +85,7 @@
                 @endforeach
             </select>
             @error('direction_id')
-                <div class="form-error">{{ $message }}</div>
+                <div id="direction_id_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
@@ -91,6 +95,7 @@
                 id="participation_format"
                 name="participation_format"
                 class="form-control @error('participation_format') is-invalid @enderror"
+                @error('participation_format') aria-describedby="participation_format_error" @enderror
                 required
             >
                 @foreach(\App\Enums\ParticipationFormat::cases() as $format)
@@ -100,7 +105,7 @@
                 @endforeach
             </select>
             @error('participation_format')
-                <div class="form-error">{{ $message }}</div>
+                <div id="participation_format_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
@@ -112,9 +117,10 @@
                 name="team_name"
                 value="{{ old('team_name') }}"
                 class="form-control @error('team_name') is-invalid @enderror"
+                @error('team_name') aria-describedby="team_name_error" @enderror
             >
             @error('team_name')
-                <div class="form-error">{{ $message }}</div>
+                <div id="team_name_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
@@ -124,6 +130,7 @@
                 id="preferred_time"
                 name="preferred_time"
                 class="form-control @error('preferred_time') is-invalid @enderror"
+                @error('preferred_time') aria-describedby="preferred_time_error" @enderror
             >
                 <option value="">Не указано</option>
                 @foreach(\App\Enums\PreferredTime::cases() as $timeSlot)
@@ -133,7 +140,7 @@
                 @endforeach
             </select>
             @error('preferred_time')
-                <div class="form-error">{{ $message }}</div>
+                <div id="preferred_time_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 
@@ -144,12 +151,13 @@
                     name="personal_data_agreed"
                     value="1"
                     @checked(old('personal_data_agreed'))
+                    @error('personal_data_agreed') aria-describedby="personal_data_agreed_error" @enderror
                     required
                 >
                 <span>Я согласен на обработку персональных данных</span>
             </label>
             @error('personal_data_agreed')
-                <div class="form-error">{{ $message }}</div>
+                <div id="personal_data_agreed_error" class="form-error">{{ $message }}</div>
             @enderror
         </div>
 

@@ -37,6 +37,8 @@
 
     <h1>{{ $event->title }}</h1>
 
+    <img src="{{ \App\Services\EventImageService::fullUrl($event) }}" alt="{{ $event->title }}" class="hero-image mb-2">
+
     @if ($event->status === \App\Enums\EventStatus::Cancelled && $event->cancel_reason)
         <div class="alert alert-danger mb-2">
             Мероприятие отменено. Причина: {{ $event->cancel_reason }}
@@ -163,34 +165,36 @@
     @if ($event->confirmedRegistrations->isEmpty())
         <p class="text-muted">Пока нет команд с подтверждённой регистрацией.</p>
     @else
-        <table class="table">
-            <thead>
-                <tr>
-                    <th>Команда</th>
-                    <th>Участников</th>
-                    <th>Дата регистрации</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($event->confirmedRegistrations as $registration)
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
                     <tr>
-                        <td>
-                            @auth
-                                @if ($registration->team)
-                                    <a href="{{ route('teams.show', $registration->team) }}">{{ $registration->team->name }}</a>
-                                @else
-                                    Команда удалена
-                                @endif
-                            @else
-                                {{ $registration->team?->name ?? 'Команда' }}
-                            @endauth
-                        </td>
-                        <td>{{ $registration->participants_count }}</td>
-                        <td>{{ $registration->created_at->timezone($timezone)->format('d.m.Y H:i') }}</td>
+                        <th>Команда</th>
+                        <th>Участников</th>
+                        <th>Дата регистрации</th>
                     </tr>
-                @endforeach
-            </tbody>
-        </table>
+                </thead>
+                <tbody>
+                    @foreach ($event->confirmedRegistrations as $registration)
+                        <tr>
+                            <td>
+                                @auth
+                                    @if ($registration->team)
+                                        <a href="{{ route('teams.show', $registration->team) }}">{{ $registration->team->name }}</a>
+                                    @else
+                                        Команда удалена
+                                    @endif
+                                @else
+                                    {{ $registration->team?->name ?? 'Команда' }}
+                                @endauth
+                            </td>
+                            <td>{{ $registration->participants_count }}</td>
+                            <td>{{ $registration->created_at->timezone($timezone)->format('d.m.Y H:i') }}</td>
+                        </tr>
+                    @endforeach
+                </tbody>
+            </table>
+        </div>
     @endif
 </section>
 

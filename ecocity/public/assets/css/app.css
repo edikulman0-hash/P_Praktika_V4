@@ -629,3 +629,118 @@ a:focus-visible {
         grid-template-columns: 1fr;
     }
 }
+
+/* Точечное исправление полей форм и textarea */
+.form-control {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 96px;
+}
+
+.card > form:not(.filter-bar) {
+    max-width: 720px;
+    width: 100%;
+    min-width: 0;
+}
+
+.table-wrap form:not(.filter-bar) {
+    max-width: 100%;
+}
+
+.footer-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+.footer-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+/* Пагинация и формы действий в таблицах */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.pagination-summary {
+    font-size: 0.9rem;
+}
+
+.pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.page-link:hover {
+    background: var(--color-surface-alt);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.page-item.is-active .page-link {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+    cursor: default;
+}
+
+.page-item.is-disabled .page-link {
+    background: var(--color-bg);
+    border-color: var(--color-border);
+    color: var(--color-text-muted);
+    opacity: 0.65;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.inline-action-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.inline-action-form .form-control {
+    flex: 1 1 180px;
+    padding: 0.38rem 0.65rem;
+    font-size: 0.88rem;
+}

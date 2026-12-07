@@ -87,6 +87,8 @@
     <div class="grid grid-3">
         @foreach ($events as $event)
             <article class="card">
+                <img src="{{ \App\Services\EventImageService::previewUrl($event) }}" alt="{{ $event->title }}" class="card-image">
+
                 <div class="card-header">
                     <span class="badge {{ $event->statusBadgeClass() }}">{{ $event->status->label() }}</span>
                     @if ($event->direction)

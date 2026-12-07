@@ -10,7 +10,7 @@
     </div>
 </div>
 
-<div class="card">
+<div class="card mb-2">
     <form method="GET" action="{{ route('applications.index') }}" class="filter-bar">
         <div class="form-group">
             <label for="status" class="form-label">Статус</label>
@@ -81,12 +81,12 @@
                         </td>
                         <td>
                             @if($app->status === \App\Enums\VolunteerApplicationStatus::Pending)
-                                <form method="POST" action="{{ route('applications.approve', $app) }}">
+                                <form method="POST" action="{{ route('applications.approve', $app) }}" class="inline-action-form">
                                     @csrf
                                     <button type="submit" class="btn btn-primary btn-sm">Одобрить</button>
                                 </form>
 
-                                <form method="POST" action="{{ route('applications.reject', $app) }}">
+                                <form method="POST" action="{{ route('applications.reject', $app) }}" class="inline-action-form">
                                     @csrf
                                     <input
                                         type="text"
