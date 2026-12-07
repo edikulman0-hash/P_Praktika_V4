@@ -31,3 +31,6 @@ Thumbs.db
 /ecocity/storage/framework/views/*
 !/ecocity/storage/framework/views/.gitignore
 /ecocity/media/
+
+# Временные локальные скрипты
+*.sh
