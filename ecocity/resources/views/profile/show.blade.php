@@ -22,26 +22,50 @@
 
                 <div class="form-group">
                     <label class="form-label" for="name">Имя</label>
-                    <input id="name" type="text" name="name" value="{{ old('name', $user->name) }}" required class="form-control">
+                    <input
+                        id="name"
+                        type="text"
+                        name="name"
+                        value="{{ old('name', $user->name) }}"
+                        required
+                        class="form-control @error('name') is-invalid @enderror"
+                        @error('name') aria-describedby="name_error" @enderror
+                    >
                     @error('name')
-                        <div class="form-error">{{ $message }}</div>
+                        <div id="name_error" class="form-error">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label" for="email">Электронная почта</label>
-                    <input id="email" type="email" name="email" value="{{ old('email', $user->email) }}" required class="form-control">
+                    <input
+                        id="email"
+                        type="email"
+                        name="email"
+                        value="{{ old('email', $user->email) }}"
+                        required
+                        class="form-control @error('email') is-invalid @enderror"
+                        @error('email') aria-describedby="email_error" @enderror
+                    >
                     @error('email')
-                        <div class="form-error">{{ $message }}</div>
+                        <div id="email_error" class="form-error">{{ $message }}</div>
                     @enderror
                 </div>
 
                 <div class="form-group">
                     <label class="form-label" for="phone">Телефон</label>
-                    <input id="phone" type="text" name="phone" value="{{ old('phone', $user->phone) }}" required class="form-control">
+                    <input
+                        id="phone"
+                        type="text"
+                        name="phone"
+                        value="{{ old('phone', $user->phone) }}"
+                        required
+                        class="form-control @error('phone') is-invalid @enderror"
+                        @error('phone') aria-describedby="phone_error" @enderror
+                    >
                     <div class="form-hint">Сохранённый формат: {{ $user->formattedPhone() }}</div>
                     @error('phone')
-                        <div class="form-error">{{ $message }}</div>
+                        <div id="phone_error" class="form-error">{{ $message }}</div>
                     @enderror
                 </div>
 

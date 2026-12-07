@@ -12,35 +12,66 @@
 
             <div class="form-group">
                 <label class="form-label" for="name">Имя и фамилия</label>
-                <input id="name" type="text" name="name" value="{{ old('name') }}" class="form-control @error('name') is-invalid @enderror" required>
+                <input
+                    id="name"
+                    type="text"
+                    name="name"
+                    value="{{ old('name') }}"
+                    class="form-control @error('name') is-invalid @enderror"
+                    @error('name') aria-describedby="name_error" @enderror
+                    required
+                >
                 @error('name')
-                    <span class="form-error">{{ $message }}</span>
+                    <span id="name_error" class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="email">Электронная почта</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    class="form-control @error('email') is-invalid @enderror"
+                    @error('email') aria-describedby="email_error" @enderror
+                    required
+                >
                 @error('email')
-                    <span class="form-error">{{ $message }}</span>
+                    <span id="email_error" class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="phone">Телефон</label>
-                <input id="phone" type="text" name="phone" value="{{ old('phone') }}" class="form-control @error('phone') is-invalid @enderror" required>
+                <input
+                    id="phone"
+                    type="text"
+                    name="phone"
+                    value="{{ old('phone') }}"
+                    class="form-control @error('phone') is-invalid @enderror"
+                    @error('phone') aria-describedby="phone_error" @enderror
+                    required
+                >
                 <span class="form-hint">Поддерживаются форматы +7 (7XX) XXX-XX-XX, 87XXXXXXXXX или +77XXXXXXXXX</span>
                 @error('phone')
-                    <span class="form-error">{{ $message }}</span>
+                    <span id="phone_error" class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="password">Пароль</label>
-                <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    class="form-control @error('password') is-invalid @enderror"
+                    @error('password') aria-describedby="password_error" @enderror
+                    required
+                >
                 <span class="form-hint">Не менее 8 символов, минимум одна буква и одна цифра.</span>
                 @error('password')
-                    <span class="form-error">{{ $message }}</span>
+                    <span id="password_error" class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 

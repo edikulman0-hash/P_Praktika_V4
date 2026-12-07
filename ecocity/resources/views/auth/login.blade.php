@@ -12,17 +12,32 @@
 
             <div class="form-group">
                 <label class="form-label" for="email">Электронная почта</label>
-                <input id="email" type="email" name="email" value="{{ old('email') }}" class="form-control @error('email') is-invalid @enderror" required>
+                <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    value="{{ old('email') }}"
+                    class="form-control @error('email') is-invalid @enderror"
+                    @error('email') aria-describedby="email_error" @enderror
+                    required
+                >
                 @error('email')
-                    <span class="form-error">{{ $message }}</span>
+                    <span id="email_error" class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
             <div class="form-group">
                 <label class="form-label" for="password">Пароль</label>
-                <input id="password" type="password" name="password" class="form-control @error('password') is-invalid @enderror" required>
+                <input
+                    id="password"
+                    type="password"
+                    name="password"
+                    class="form-control @error('password') is-invalid @enderror"
+                    @error('password') aria-describedby="password_error" @enderror
+                    required
+                >
                 @error('password')
-                    <span class="form-error">{{ $message }}</span>
+                    <span id="password_error" class="form-error">{{ $message }}</span>
                 @enderror
             </div>
 
